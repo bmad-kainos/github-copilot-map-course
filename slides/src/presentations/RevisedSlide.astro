@@ -1,0 +1,55 @@
+---
+import Slide from '../components/Slide.astro';
+const { number } = Astro.props;
+const titles = {
+  1: 'From Zero to Agent',
+  2: 'Your day at a glance',
+  8: 'Prompting: make the result visible',
+  9: 'Exercise 2 · Prompting kata',
+  11: 'Choose a model for the task',
+  14: 'Understand usage and cost',
+  15: 'Ask, Plan and Agent',
+  16: 'Stay in control while it works',
+  21: 'Exercise 5 · Accessibility audit',
+  24: 'Exercise 6 · Custom instructions',
+  25: 'Progress check · Context control',
+  26: 'Agent mode, tools and skills',
+  27: 'Exercise 7 · One prompt, many steps',
+  29: 'Orchestration and custom agents',
+  30: 'Exercise 8 · Build your agent team',
+  31: 'Progress check · Agent teamwork',
+  34: 'Your completion badge',
+  35: 'Resources and next steps'
+};
+---
+<Slide number={number} title={titles[number]} eyebrow={number === 1 ? 'GitHub Copilot · Kainos MAP course' : 'Version 2 · Master · Accomplish · Progress'}>
+  {number === 1 && <><p class="lead">A practical GitHub Copilot course for test engineers.</p><div class="cards three"><article><strong>Master</strong><p>Understand the concept</p></article><article><strong>Accomplish</strong><p>Practise together</p></article><article><strong>Progress</strong><p>Reflect and extend</p></article></div></>}
+  {number === 2 && <><div class="cards three"><article><strong>Morning</strong><p>Getting started, prompting, model choice and daily workflow</p></article><article><strong>Afternoon</strong><p>Accessibility, context, agents and orchestration</p></article><article><strong>Breaks</strong><p>Morning break, lunch and afternoon break</p></article></div><p class="callout">See the landing-page agenda for illustrative timings. The facilitator will confirm the actual schedule.</p></>}
+  {number === 8 && <><div class="cards two"><article><strong>Start vague</strong><p>“Filter these test results.”</p></article><article><strong>Add detail</strong><p>“Return failed rows as objects keyed by the headers, trim spaces and ignore blank lines.”</p></article></div><p class="callout">Give context, a clear outcome, constraints and an example. Check the result; refine the prompt.</p></>}
+  {number === 9 && <><ol class="steps"><li>Work on one CSV filter attempt at a time.</li><li>Compare the output against the same sample data.</li><li>Record what improved and check all three functions.</li></ol><p class="callout">~25 min · If Copilot edits the other attempts, undo those edits and narrow the prompt.</p></>}
+  {number === 11 && <><div class="cards three"><article><strong>Fast</strong><p>Small, familiar tasks and quick feedback</p></article><article><strong>Balanced</strong><p>Everyday development and testing</p></article><article><strong>Reasoning</strong><p>Complex analysis and multi-step work</p></article></div><p class="callout">Compare quality, speed and usage. Availability and Auto behaviour depend on your plan and current product settings.</p></>}
+  {number === 14 && <><div class="cards two"><article><strong>Context in</strong><p>Prompts, conversation and selected context contribute to the request.</p></article><article><strong>Response out</strong><p>Usage and premium-request multipliers vary by model and plan.</p></article></div><p class="callout">Check your organisation’s policy and your current Copilot usage dashboard.</p></>}
+  {number === 15 && <><div class="cards three"><article><strong>Ask</strong><p>Understand or discuss a question.</p></article><article><strong>Plan</strong><p>Explore an approach before implementation.</p></article><article><strong>Agent</strong><p>Work towards a goal using available tools.</p></article></div><p class="callout">Review the selected mode, tool calls and approvals; capabilities vary by configuration.</p></>}
+  {number === 16 && <><div class="cards three"><article><strong>Steer</strong><p>Give a course correction while work is running.</p></article><article><strong>Queue</strong><p>Line up a separate follow-up.</p></article><article><strong>Stop</strong><p>Pause, inspect and refine the request.</p></article></div><p class="callout">Read each approval and inspect the resulting changes. UI behaviour varies by client.</p></>}
+  {number === 21 && <><ol class="steps"><li>Run the scan and save the initial findings.</li><li>Ask Copilot to explain a violation; fix and re-run.</li><li>Use the saved evidence to draft a report and record the fix.</li><li>Check critical and serious issues and keyboard access.</li></ol><p class="callout">Paired breakout room · ~30 min · A clean scan is not proof of full accessibility.</p></>}
+  {number === 24 && <><ol class="steps"><li>Read the example instructions; then create your own at the repository root.</li><li>Add at least three specific standards.</li><li>Use Copilot to implement and export <code>formatCurrency</code>.</li><li>Type-check, run the exercise check and inspect the result.</li></ol><p class="callout">~30 min · Instructions guide suggestions; they do not guarantee compliance.</p></>}
+  {number === 25 && <><div class="cards two"><article><strong>You can now</strong><p>Provide project instructions and observe their influence.</p></article><article><strong>Next</strong><p>Use an agent to coordinate a multi-file change.</p></article></div></>}
+  {number === 26 && <><div class="cards three"><article><strong>Agent mode</strong><p>Works towards a goal across multiple steps.</p></article><article><strong>Tools</strong><p>Actions such as searching, editing or running commands.</p></article><article><strong>Skills</strong><p>Reusable task-specific instructions and resources.</p></article></div><p class="callout">The exercise practises agent mode and tools; it does not require creating a skill.</p></>}
+  {number === 27 && <><ol class="steps"><li>Read <code>TASK.md</code> and select Agent mode.</li><li>Ask for DELETE, tests and OpenAPI changes.</li><li>Review the plan, approvals and diffs; run the checks.</li></ol><p class="callout">Paired breakout room · ~40 min · Share your screen and review together.</p></>}
+  {number === 29 && <><div class="flow"><span>Orchestrator</span><b>→</b><span>Code reviewer</span><b>→</b><span>Test writer</span></div><p class="callout">Custom agents live in <code>.github/agents/*.agent.md</code>. Observe actual delegation, not just a description of it.</p></>}
+  {number === 30 && <><ol class="steps"><li>Define and run the code reviewer.</li><li>Define and run the test writer with the findings.</li><li>Build an orchestrator and observe both subagents.</li><li>Inspect the outputs and reflect together.</li></ol><p class="callout">Paired breakout room · ~45 min · The automated check does not run the agents.</p></>}
+  {number === 31 && <><div class="cards two"><article><strong>You can now</strong><p>Define specialist agents and inspect their hand-offs.</p></article><article><strong>Remember</strong><p>Review generated findings and tests; a passing file check is not proof of delegation.</p></article></div></>}
+  {number === 34 && <><ol class="steps"><li>Complete and check all eight exercises in your fork.</li><li>Run and observe the agents in Exercise 8.</li><li>Enable Actions and review the course progress badge.</li></ol><p class="callout">Automated checks confirm tested requirements, not every aspect of the work.</p></>}
+  {number === 35 && <><div class="cards three"><article><strong>Learn</strong><p><a href="https://skills.github.com/">GitHub Skills</a> and Microsoft Learn</p></article><article><strong>Reference</strong><p><a href="https://docs.github.com/copilot">GitHub Copilot documentation</a></p></article><article><strong>Practise</strong><p><a href="https://github.com/bmad-kainos/github-copilot-map-course">Course repository</a> and your Kainos community</p></article></div></>}
+  <div slot="notes">
+    {number === 2 && <p>Offer a morning break before lunch, a lunch break and an afternoon break. Invite questions in chat, polls or from volunteers rather than putting individuals on the spot. Confirm actual timings with the group.</p>}
+    {number === 9 && <p>The existing exercise keeps all three attempts in one file. Demonstrate isolating a single function in the prompt and checking the output against the same input. A redesigned exercise is a future decision, not a change to the original exercise.</p>}
+    {number === 21 && <p>Use paired breakout rooms; visit each room briefly. Save the original axe findings before making changes, then use that evidence for the report. Each participant should complete the exercise in their own fork.</p>}
+    {number === 24 && <p>Demonstrate the repository-root location and the before/after comparison. The check verifies the file, the exported function and its behaviour; it cannot verify that Copilot followed the instructions.</p>}
+    {number === 26 && <p>Earlier exercises may also use agent mode. This exercise focuses on supervising a multi-file agent task, not creating a reusable skill. A skill is distinct from a tool and from a custom agent.</p>}
+    {number === 27 && <p>Give a brief walkthrough before sending pairs into breakout rooms. Explain that this is an existing REST API. Visit rooms briefly; participants should take turns sharing and each complete the exercise in their own fork.</p>}
+    {number === 29 && <p>Explain the role, input and expected output of each specialist. Agent discovery and delegation depend on the VS Code version and configuration. Verify the tool activity in the chat.</p>}
+    {number === 30 && <p>Send pairs to breakout rooms and visit briefly. Each participant should complete the definitions and observe delegation in their own fork. The checker inspects definitions; it does not run Copilot or verify delegation.</p>}
+    {![2,9,21,24,26,27,29,30].includes(number) && <p>Invite questions in chat or from volunteers. Demonstrate the current product UI rather than promising a fixed interface or model list.</p>}
+  </div>
+</Slide>

@@ -1,0 +1,108 @@
+---
+import '../../styles/site.css';
+import RevisedSlide from '../../presentations/RevisedSlide.astro';
+import ExtraSlide from '../../presentations/ExtraSlide.astro';
+
+export function getStaticPaths() {
+  return [{ params: { version: 'v1' } }, { params: { version: 'v2' } }];
+}
+
+const { version } = Astro.params;
+const originals = import.meta.glob('../../presentations/v1/*.astro', { eager: true });
+const replacements = new Set([1, 2, 8, 9, 11, 14, 15, 16, 21, 24, 25, 26, 27, 29, 30, 31, 34, 35]);
+const extras = new Set([9, 15, 21, 24, 26, 29, 30]);
+const slides = [];
+for (let number = 1; number <= 36; number++) {
+  const path = `../../presentations/v1/${String(number).padStart(2, '0')}.astro`;
+  if (!originals[path]) throw new Error(`Missing original slide: ${path}`);
+  slides.push({ number, component: originals[path].default, revised: version === 'v2' && replacements.has(number) });
+  if (version === 'v2' && extras.has(number)) slides.push({ number, extra: true });
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Version {version === 'v1' ? '1' : '2'} · GitHub Copilot MAP course</title>
+  </head>
+  <body class="presentation-page" data-version={version}>
+    <header class="presentation-header">
+      <a href="/" aria-label="Back to course"><img src="/kainos-logo.png" alt="Kainos" /></a>
+      <span>GitHub Copilot: From Zero to Agent <strong>· Version {version === 'v1' ? '1' : '2'}</strong></span>
+      <div class="presentation-actions">
+        <a id="presenter-window" href="?presenter=1" target="_blank" rel="noopener">Open presenter view</a>
+        <button id="presenter-toggle" type="button" aria-pressed="false">Presenter notes</button>
+        <button id="fullscreen" type="button">Fullscreen</button>
+        <a href="/">Exit</a>
+      </div>
+    </header>
+    <main class="presentation-main">
+      <div class="slide-viewport" aria-live="polite">
+        {slides.map(({ number, component: Component, revised, extra }) => (
+          extra ? <ExtraSlide number={number} /> : revised ? <RevisedSlide number={number} /> : <Component />
+        ))}
+      </div>
+      <aside class="notes-panel" hidden><h2>Speaker notes</h2><div id="notes-content"></div></aside>
+    </main>
+    <nav class="slide-nav" aria-label="Slide navigation">
+      <button id="previous" type="button">← Previous</button>
+      <span id="counter"></span>
+      <button id="next" type="button">Next →</button>
+    </nav>
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const previous = document.querySelector('#previous');
+      const next = document.querySelector('#next');
+      const counter = document.querySelector('#counter');
+      const notes = document.querySelector('#notes-content');
+      const panel = document.querySelector('.notes-panel');
+      const presenter = document.querySelector('#presenter-toggle');
+      const presenterWindow = document.querySelector('#presenter-window');
+      const channel = 'BroadcastChannel' in window ? new BroadcastChannel(`copilot-map-${document.body.dataset.version}`) : null;
+      let current = 0;
+      function show(index, updateHash = true, broadcast = true) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => { slide.hidden = i !== current; });
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        notes.replaceChildren(...Array.from(slides[current].querySelector('.speaker-notes').childNodes).map((node) => node.cloneNode(true)));
+        if (updateHash) history.replaceState(null, '', `#slide-${current + 1}`);
+        presenterWindow.href = `?presenter=1#slide-${current + 1}`;
+        if (broadcast) channel?.postMessage(current);
+      }
+      function fromHash() {
+        const match = location.hash.match(/^#slide-(\d+)$/);
+        show(match ? Number(match[1]) - 1 : 0, false, false);
+      }
+      if (new URLSearchParams(location.search).has('presenter')) {
+        panel.hidden = false;
+        presenter.setAttribute('aria-pressed', 'true');
+        presenterWindow.hidden = true;
+      }
+      if (channel) channel.onmessage = (event) => {
+        if (Number.isInteger(event.data)) show(event.data, true, false);
+      };
+      previous.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      window.addEventListener('hashchange', fromHash);
+      window.addEventListener('keydown', (event) => {
+        if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(event.target.tagName)) return;
+        if (['ArrowRight', 'PageDown'].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1);
+      });
+      presenter.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        presenter.setAttribute('aria-pressed', String(!panel.hidden));
+      });
+      document.querySelector('#fullscreen').addEventListener('click', async () => {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      });
+      fromHash();
+    </script>
+  </body>
+</html>

@@ -2,6 +2,28 @@
 
 The hands-on exercise repository for the **Kainos GitHub Copilot MAP course**.
 
+## Course slides
+
+The Astro presentations live in [`slides/`](./slides/). Version 1 preserves
+the original Draft 5 slide text and presenter notes; Version 2 incorporates
+course feedback. To run the slides locally, use Node.js **22.22 or later**:
+
+```bash
+npm install
+npm install --prefix slides
+npm run slides:dev
+```
+
+Open the address printed by Astro. Use `npm run slides:build` to build the
+site. The slides have their own dependencies and lockfile, so the exercises
+and their checks still use the Node.js version described below.
+Use **Open presenter view** for a separate, synchronised window with speaker
+notes; share the original presentation window with participants.
+The example agenda, start time and presenter are editable in
+[`slides/src/data/agenda.json`](./slides/src/data/agenda.json); its times are
+illustrative, not a confirmed event schedule. Add a `presenter` to an item
+to override the default presenter for that session.
+
 Work through **8 numbered exercises** that take you from your first inline
 completion all the way to orchestrating custom AI agents. Each session follows
 the **MAP** model — **M**aster (short theory) → **A**ccomplish (hands-on) →
@@ -21,8 +43,14 @@ the **MAP** model — **M**aster (short theory) → **A**ccomplish (hands-on) �
   You will explore model tiers in Exercise 3.
 - **VS Code** with the **GitHub Copilot** and **GitHub Copilot Chat** extensions
   installed, **or** a browser — a one-click Codespace needs nothing local at all.
+  Update VS Code and the extensions to a current stable version before the
+  course; the Copilot interface may differ between releases.
 - For the local VS Code path, install **Node.js 20** (the version used by the
   course checks) and npm. Codespaces supplies these for you.
+- Exercises 3 and 5 use Playwright and need its Chromium browser installed
+  using the commands in those exercises. If your organisation's network or
+  Zscaler certificate blocks downloads, contact IT for the approved
+  certificate setup; do not disable certificate verification.
 
 ---
 

@@ -54,7 +54,9 @@ npm test --workspace=exercises/exercise-5/starter
    ```
    npm test --workspace=exercises/exercise-5/starter
    ```
-3. Read the violation output. Pick one violation and ask Copilot:
+3. Save the original violation output before making changes; you will need it
+   for the defect report even if the final scan is clean. Read the output.
+   Pick one violation and ask Copilot:
    *"Explain this axe-core violation and show me how to fix it in HTML."*
 
 ### Part 2 — Fix the WCAG violations (~15 min)
@@ -69,9 +71,11 @@ npm test --workspace=exercises/exercise-5/starter
 > actually reports.
 
 ### Part 3 — Write the defect report (~5 min)
-6. Ask Copilot (in Copilot Chat): *"Based on these axe-core findings, write a
+6. Provide the saved original findings and the fixes you applied to Copilot
+   Chat. Ask: *"Based on these axe-core findings, write a
    short defect report in Markdown with: title, severity, steps to reproduce,
-   expected behaviour, actual behaviour, and fix applied."*
+   expected behaviour, actual behaviour, fix applied, and any remaining
+   issues."* Review the report against your evidence.
 7. Paste the generated report into a new file `DEFECT-REPORT.md` in the
    `starter/` folder.
 

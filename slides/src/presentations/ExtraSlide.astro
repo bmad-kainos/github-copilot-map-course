@@ -1,0 +1,27 @@
+---
+import Slide from '../components/Slide.astro';
+const { number } = Astro.props;
+const titles = {
+  9: 'Example · Compare the same CSV',
+  15: 'Walkthrough · Choosing a mode',
+  21: 'Example · From evidence to report',
+  24: 'Walkthrough · Instructions in context',
+  26: 'Example · A real skill',
+  29: 'Example · A real orchestrator',
+  30: 'Placeholder · Your agent outputs'
+};
+---
+<Slide number={`${number}a`} title={titles[number]} eyebrow="Version 2 · Worked example">
+  {number === 9 && <><div class="cards two"><article><strong>Input</strong><pre>name,status{'\n'}login,passed{'\n'}checkout,failed</pre></article><article><strong>Expected output</strong><pre> [{'{'} name: "checkout",{'\n'}    status: "failed" {'}'}]</pre></article></div><p class="callout">Filter status for "failed". Use the same sample each time; also check whitespace and blank lines.</p></>}
+  {number === 15 && <><ol class="steps"><li>Open Copilot Chat in VS Code.</li><li>Use the mode selector to choose Ask, Plan or Agent.</li><li>Check available tools and approvals before sending.</li></ol><p class="callout">Placeholder: insert a current, approved UI illustration for your VS Code version.</p></>}
+  {number === 21 && <><div class="cards two"><article><strong>Before the fix</strong><p>Save the scan output, affected element and reproduction steps.</p></article><article><strong>After the fix</strong><p>Document expected versus actual behaviour, evidence and the applied fix.</p></article></div><p class="callout">AI-QA example: <a href="https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/skills/qa-bug-report/SKILL.md">qa-bug-report skill</a> · review the generated report.</p></>}
+  {number === 24 && <><div class="cards two"><article><strong>Instruction example</strong><pre>- Use clear function names{'\n'}- Document public functions{'\n'}- Format currency as GBP</pre></article><article><strong>Check</strong><p>Does the generated function handle pence, zero and the required export?</p></article></div><p class="callout">Illustrative standards only; write your own and review the result.</p></>}
+  {number === 26 && <><div class="cards two"><article><strong>AI-QA skill</strong><p><code>qa-design-scenarios</code> describes when to use it, inputs, reads and a procedure.</p></article><article><strong>In practice</strong><p>A skill gives an agent repeatable guidance; tools perform actions.</p></article></div><p class="callout"><a href="https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/skills/qa-design-scenarios/SKILL.md">View the AI-QA skill source</a></p></>}
+  {number === 29 && <><div class="cards two"><article><strong>AI-QA agent</strong><p><code>@qa</code> routes a request to a focused skill or workflow.</p></article><article><strong>Human control</strong><p>It defines hand-offs, evidence and approval gates rather than assuming permission.</p></article></div><p class="callout"><a href="https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/agents/qa.agent.md">View the AI-QA agent source</a> · This is an example of routing, not the course’s exact subagent pipeline.</p></>}
+  {number === 30 && <><p class="lead">Placeholder: add reviewed examples of the code reviewer’s findings, generated tests and the orchestrator’s actual delegation trace.</p><p class="callout">Until then, use the live demonstration and the exercise’s definition of done.</p></>}
+  <div slot="notes">
+    <p>Use this as a short walkthrough before the exercise. Invite volunteers or chat questions and leave time for participants to compare their own outputs.</p>
+    {number === 21 && <p>The AI-QA source is a real reusable skill, not a claim that the course runs AI-QA. Its bug report template separates evidence, expected behaviour and actual behaviour and marks unknowns rather than inventing details.</p>}
+    {number === 29 && <p>The AI-QA agent is a real example from the referenced repository. It routes to skills and workflows; do not claim that it implements the same reviewer-to-test-writer pipeline as this exercise.</p>}
+  </div>
+</Slide>

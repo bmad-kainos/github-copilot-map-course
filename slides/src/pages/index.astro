@@ -1,0 +1,57 @@
+---
+import agenda from '../data/agenda.json';
+import { scheduleAgenda } from '../data/schedule.mjs';
+import { Font } from 'astro:assets';
+import RobotAnimation from '../components/RobotAnimation.astro';
+import '../styles/site.css';
+
+const items = scheduleAgenda(agenda);
+---
+<!doctype html>
+<html lang="en" class="home-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Kainos GitHub Copilot MAP course presentations." />
+    <title>GitHub Copilot: From Zero to Agent · Kainos</title>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body class="home">
+    <header class="site-header">
+      <a href="/" aria-label="Kainos course home"><img src="/kainos-logo.png" alt="Kainos" /></a>
+      <a class="header-link" href="#versions">Browse presentations <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Kainos · MAP learning programme</p>
+          <h1>GitHub Copilot:<br /><em>From Zero</em><br />to Agent</h1>
+          <p class="hero-description">A hands-on course for test engineers, from your first Copilot suggestion to building and orchestrating AI agents.</p>
+          <div class="hero-stats"><span><strong>08</strong> Sessions</span><span><strong>MAP</strong> Master · Accomplish · Progress</span><span><strong>All</strong> Levels welcome</span></div>
+        </div>
+        <RobotAnimation />
+      </section>
+      <section class="container agenda" aria-labelledby="agenda-title">
+        <div class="section-heading"><div><p class="eyebrow">Plan your day</p><h2 id="agenda-title">{agenda.label}</h2></div><p>Illustrative timings — adjust to suit your group.</p></div>
+        <details open>
+          <summary>Course agenda <span>{agenda.presenter} · {agenda.startTime} start</span></summary>
+          <ol class="agenda-list">
+            {items.map((item) => <li class:list={{ break: item.type === 'break' }}>
+              <span class="time">{item.start}–{item.end}</span><span class="agenda-dot" aria-hidden="true"></span>
+              <span class="agenda-title">{item.title}</span><span class="agenda-speaker">{item.type === 'break' ? '' : item.presenter || agenda.presenter}</span><span class="duration">{item.minutes} min</span>
+            </li>)}
+          </ol>
+        </details>
+      </section>
+      <section class="container versions" id="versions">
+        <div class="section-heading"><div><p class="eyebrow">Choose your edition</p><h2>Course presentations</h2></div><p>Same hands-on course, two points in its evolution.</p></div>
+        <div class="version-grid">
+          <a class="version-card" href="/presentations/v1/"><span class="version-number">01</span><span class="card-title">Version 1</span><span class="card-description">The original Draft 5 course, including its original presenter notes and terminology.</span><span class="card-bottom"><span>Original course · 36 slides</span><span aria-hidden="true">↗</span></span></a>
+          <a class="version-card" href="/presentations/v2/"><span class="version-number">02</span><span class="card-title">Version 2</span><span class="card-description">The course updated with participant feedback, clearer walkthroughs, breaks and practical examples.</span><span class="card-bottom"><span>Revised course</span><span aria-hidden="true">↗</span></span></a>
+        </div>
+      </section>
+    </main>
+    <footer>© Kainos · GitHub Copilot MAP course</footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+const { number, title, eyebrow, original = false } = Astro.props;
+---
+<section class:list={['slide', { original }]} data-slide-number={number} aria-label={`Slide ${number}`}>
+  {eyebrow && <p class="slide-eyebrow">{eyebrow}</p>}
+  {title && <h1>{title}</h1>}
+  <slot />
+  <div class="speaker-notes" hidden><slot name="notes" /></div>
+</section>

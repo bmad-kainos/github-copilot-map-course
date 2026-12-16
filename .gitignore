@@ -25,5 +25,8 @@ coverage/
 playwright-report/
 test-results/
 
+# Local instructor notes
+instructor-guide/
+
 # TypeScript cache
 *.tsbuildinfo

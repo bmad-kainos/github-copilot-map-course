@@ -15,6 +15,11 @@ Complete a Playwright page object and two end-to-end tests for the sign-in
 page of **Kainos Shop** — a small fictional shop app used across this course
 (you'll audit its product page for accessibility in Exercise 5).
 
+**New to Playwright?** It drives a browser through test code. A test opens a
+page, uses locators to interact with elements, and makes assertions about the
+result. A page object groups page-specific actions and locators so tests can
+reuse them. This exercise runs against a local fictional app, not a live site.
+
 > **Kainos Shop is not one shared codebase.** Each exercise ships its own
 > self-contained copy of the app, so this exercise and Exercise 5 run
 > completely independently — see "Running this exercise" below for the exact

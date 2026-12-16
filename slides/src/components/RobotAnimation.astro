@@ -1,0 +1,182 @@
+<div class="hero-bot" aria-hidden="true">
+  <div class="orbit orbit-1"><span class="orbit-dot"></span></div>
+  <div class="orbit orbit-2"><span class="orbit-dot dot-lime"></span></div>
+  <div class="orbit orbit-3"><span class="orbit-dot dot-small"></span></div>
+  <div class="bot-glow"></div>
+  <svg class="bot-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path class="bot-antenna" d="M12 8V4H8"/>
+    <rect class="bot-body" width="16" height="12" x="4" y="8" rx="2"/>
+    <path class="bot-arm" d="M2 14h2"/>
+    <path class="bot-arm" d="M20 14h2"/>
+    <path class="bot-eye" d="M15 13v2"/>
+    <path class="bot-eye" d="M9 13v2"/>
+  </svg>
+  <div class="bot-shadow"></div>
+</div>
+
+<style>
+  /* ─── Bot illustration ──────────────────────────────────────── */
+  .hero-bot {
+    flex-shrink: 0;
+    position: relative;
+    width: 300px;
+    height: 300px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .bot-svg {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    color: var(--brand-blue);
+    animation: bot-float 5s ease-in-out infinite;
+  }
+
+  .bot-glow {
+    display: none;
+  }
+
+  .bot-shadow {
+    position: absolute;
+    bottom: -2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    height: 10%;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--brand-blue) 18%, transparent);
+    filter: blur(12px);
+    animation: shadow-pulse 5s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  /* Orbiting dots */
+  .orbit {
+    position: absolute;
+    inset: -22%;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--brand-blue) 20%, transparent);
+    animation: spin linear infinite;
+    z-index: 3;
+  }
+
+  .orbit-1 { animation-duration: 9s; }
+  .orbit-2 { animation-duration: 15s; animation-direction: reverse; inset: -35%; border-color: color-mix(in srgb, var(--brand-lime) 25%, transparent); }
+  .orbit-3 { animation-duration: 24s; inset: -8%; border-style: solid; border-color: color-mix(in srgb, var(--brand-blue) 12%, transparent); }
+
+  .orbit-dot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-blue);
+    transform: translate(-50%, -50%);
+  }
+
+  .dot-lime {
+    background: var(--brand-lime);
+    width: 10px;
+    height: 10px;
+  }
+
+  .dot-small {
+    width: 5px;
+    height: 5px;
+    background: color-mix(in srgb, var(--brand-blue) 60%, white);
+  }
+
+  /* Eye blink */
+  .bot-eye {
+    animation: bot-eye-anim 10s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  /* Antenna wiggle */
+  .bot-antenna {
+    transform-origin: bottom right;
+    transform-box: fill-box;
+    animation: antenna-wiggle 5s ease-in-out infinite;
+  }
+
+  /* ─── Bot keyframes ─────────────────────────────────────────── */
+  @keyframes bot-float {
+    0%, 100% { transform: translateY(0px)   rotate(-1.5deg); }
+    50%       { transform: translateY(-22px) rotate(1.5deg);  }
+  }
+
+  @keyframes shadow-pulse {
+    0%, 100% { transform: translateX(-50%) scaleX(1);    opacity: 0.6; }
+    50%       { transform: translateX(-50%) scaleX(0.7); opacity: 0.2; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /*
+    Eye animation sequence (10s loop):
+    1. Quick blink
+    2. Pause looking straight
+    3. Quickly look left
+    4. Quick blink while looking left
+    5. Quickly return to center
+    6. Looking straight for remainder
+  */
+  @keyframes bot-eye-anim {
+    /* 0s: Quick blink (closed) */
+    0%         { transform: translateX(0)    scaleY(0); }
+    /* 0.2s: Unblink */
+    1%         { transform: translateX(0)    scaleY(1); }
+    /* 0.2s-3.5s: Pause looking straight */
+    35%        { transform: translateX(0)    scaleY(1); }
+    /* 3.5s-3.7s: Quickly move eyes to left */
+    37%        { transform: translateX(-2px) scaleY(1); }
+    /* 3.7s-4.1s: Looking left */
+    40%        { transform: translateX(-2px) scaleY(1); }
+    /* 4.1s: Quick blink (closed) */
+    41%        { transform: translateX(-2px) scaleY(0); }
+    /* 4.2s: Unblink */
+    42%        { transform: translateX(-2px) scaleY(1); }
+    /* 4.2s-6.7s: Continue looking left */
+    67%        { transform: translateX(-2px) scaleY(1); }
+    /* 6.7s-6.9s: Quickly return to center */
+    69%        { transform: translateX(0)    scaleY(1); }
+    /* 6.9s-10s: Looking straight */
+    100%       { transform: translateX(0)    scaleY(1); }
+  }
+
+  @keyframes antenna-wiggle {
+    0%, 100% { transform: rotate(0deg);   }
+    20%       { transform: rotate(8deg);  }
+    40%       { transform: rotate(-6deg); }
+    60%       { transform: rotate(4deg);  }
+    80%       { transform: rotate(-3deg); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Responsive ────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-bot { width: 200px; height: 200px; align-self: center; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-bot { width: 140px; height: 140px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-bot { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bot, .hero-bot * { animation: none !important; }
+  }
+</style>

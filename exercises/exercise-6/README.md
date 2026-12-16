@@ -15,14 +15,24 @@ returning a GBP string like `"£12.34"` for a CI cost report.
 The catch: **there are no custom instructions yet**. You'll create them.
 
 ## Steps
+Keep the course repository root open in VS Code throughout this exercise.
+The instructions file belongs at the root, not in this exercise's `starter/`
+folder. You can use Copilot Chat or inline suggestions; Agent mode is not
+required.
+
 1. **Look, don't copy** — an example lives at
    `.github/copilot-instructions.example.md` in the repo root. Read it for
-   inspiration only.
+   inspiration only. In `starter/src/index.ts`, ask Copilot how it would
+   implement the TODO before adding your instructions; keep this suggestion
+   for comparison without treating it as the answer.
 2. **Create the real file** — add `.github/copilot-instructions.md` at the repo
    root with *your* coding standards (naming, error handling, comment style,
    currency formatting conventions, etc.).
-3. **Feel the effect** — implement and export `formatCurrency` with Copilot
-   and notice how your instructions steer the result. Exporting it allows the
+3. **Feel the effect** — start a fresh chat or request, attach
+   `starter/src/index.ts`, and ask Copilot to implement and export
+   `formatCurrency`. Compare its suggestion with the earlier one and your
+   instructions. Review the code yourself: instructions guide suggestions but
+   do not guarantee they will be followed. Exporting the function allows the
    local and GitHub checks to exercise it independently.
 4. From `exercises/exercise-6/starter`, type-check with `npm run typecheck`
    (or run the file with `npm start`).

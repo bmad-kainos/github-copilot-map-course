@@ -7,6 +7,11 @@ Use **Agent Mode** to carry out a **multi-file change from a single prompt** —
 scaffolding an endpoint, testing it, and documenting it — while you supervise
 the plan and the diffs.
 
+Earlier exercises can also use Agent mode. Here the focus is supervising its
+multi-step use of tools across files. A **skill** is reusable task-specific
+guidance and resources; it is different from a tool and from a custom agent.
+This exercise does not require you to create or activate a skill.
+
 ## What you'll work on
 `starter/` is a tiny dependency-free REST API (`src/app.ts`) for managing test
 cases:
@@ -33,7 +38,8 @@ test case, end-to-end.
 ## Copilot features practised
 - **Agent Mode** — autonomous, multi-step, multi-file edits
 - Supervising an agent: plans, diffs, tool calls
-- **Skills**/tools the agent uses to run tests and edit files
+- **Tools** the agent uses to run tests and edit files; recognising how
+  reusable skills can provide task-specific guidance
 
 ## Recommended model
 A 🔴 **Reasoning / Advanced** model is the right call — the agent must plan
