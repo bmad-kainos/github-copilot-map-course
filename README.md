@@ -22,7 +22,9 @@ notes; share the original presentation window with participants.
 The example agenda, start time and presenter are editable in
 [`slides/src/data/agenda.json`](./slides/src/data/agenda.json); its times are
 illustrative, not a confirmed event schedule. Add a `presenter` to an item
-to override the default presenter for that session.
+to override the default presenter for that session. Version 2 inserts each
+agenda break after the original slide number in its `afterSlide` field; edit
+`slideLabel` and `minutes` to change the displayed break label and duration.
 
 Work through **8 numbered exercises** that take you from your first inline
 completion all the way to orchestrating custom AI agents. Each session follows

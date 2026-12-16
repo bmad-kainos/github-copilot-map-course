@@ -1,0 +1,47 @@
+---
+import Slide from '../components/Slide.astro';
+const { step } = Astro.props;
+const titles = [
+  'Meet the Copilot harness',
+  'Ask or Agent?',
+  'Choose a model',
+  'Give context. Stay in control.',
+  'Steer as you go',
+];
+if (!Number.isInteger(step) || !titles[step - 1]) throw new Error(`Unknown orientation slide: ${step}`);
+---
+<Slide number={`orientation-${step}`} title={titles[step - 1]} eyebrow="Session 1 · Getting started · Before Exercise 1">
+  {step === 1 && <>
+    <p class="slide-intro">The <strong>model</strong> generates responses. The <strong>harness</strong> coordinates the model, context and tools around your task.</p>
+    <figure class="harness-example"><img src="/ui-examples/harness-selector.png" alt="VS Code Agents window showing the session target selector open, with Copilot, Claude and Codex as example choices." /><figcaption>Choose <strong>Copilot</strong> as the session target. Your options may differ.<br /><a href="https://code.visualstudio.com/docs/agents/run/agent-harnesses#_select-a-harness">Microsoft VS Code docs</a> · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
+    <p class="callout">Changing the model does not change the harness.</p>
+  </>}
+  {step === 2 && <>
+    <p class="slide-intro">Choose the agent that fits what you want to do.</p>
+    <div class="cards two"><article><strong>Ask · understand</strong><p>“Explain this test and suggest edge cases.”</p><p>Answers using read-only tools.</p></article><article><strong>Agent · make changes</strong><p>“Add a test for an expired session and run it.”</p><p>Can edit files and use tools; review the result.</p></article></div>
+    <p class="callout">Select <strong>Ask</strong> or <strong>Agent</strong> in the chat’s agent picker. Plan is useful when you want an approach before making changes.</p>
+  </>}
+  {step === 3 && <>
+    <div class="orientation-visual">
+      <div><p class="slide-intro">The model is the AI that produces the response.</p><ol class="steps"><li>Open the model picker in chat.</li><li>Start with the available default or Auto.</li><li>Compare choices later in Exercise 3.</li></ol><p class="micro-note">Some models offer thinking effort. Defaults are a good start; more effort may take longer and use more credits.</p></div>
+      <figure><img src="/ui-examples/model-picker.png" alt="Example model picker showing several selectable models and a selected model." /><figcaption>Example only; your options may differ.<br /><a href="https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-chat">Microsoft VS Code docs</a> · cropped · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
+    </div>
+  </>}
+  {step === 4 && <>
+    <div class="cards two"><article><strong>Context</strong><p>Attach the relevant test file, failure or expected behaviour so Copilot knows what to consider.</p></article><article><strong>Permissions</strong><p>Check approval requests before allowing actions. Agent can edit files; review changes and test results.</p></article></div>
+    <p class="callout">Start small. Don’t include secrets or sensitive data. Your organisation’s settings and available controls may differ.</p>
+  </>}
+  {step === 5 && <>
+    <div class="orientation-visual">
+      <div><p class="slide-intro">You can guide an agent while it works.</p><p><strong>Steer</strong> to redirect, <strong>queue</strong> a follow-up, or <strong>stop</strong> the current request.</p><p class="micro-note">Stopping does not undo actions or file changes already completed. Check the diff and results.</p></div>
+      <figure><img src="/ui-examples/steering-menu.png" alt="Example Send menu with Stop and Send, Add to Queue, and Steer with Message." /><figcaption>Example menu; controls may differ.<br /><a href="https://code.visualstudio.com/docs/chat/chat-overview#_send-messages-while-a-request-is-running">Microsoft VS Code docs</a> · cropped · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
+    </div>
+  </>}
+  <div slot="notes">
+    {step === 1 && <p>Point to the session target in the example, then demonstrate it in the current UI if possible. The screenshot is from the Agents window; the Chat view may look different. Explain that the harness coordinates tools and context; a model is a separate choice. Allow extra time within the illustrative agenda for this introduction.</p>}
+    {step === 2 && <p>Start in Ask for a read-only question about a test. Show the agent picker, then describe Agent before participants need it. Exact names and controls can vary by version and configuration.</p>}
+    {step === 3 && <p>Show where the model picker is in the current UI. Availability depends on the plan and organisation; the screenshot is an example, not a prescribed model. Exercise 3 compares models in depth.</p>}
+    {step === 4 && <p>Demonstrate attaching a relevant file and a test failure. Explain that permissions and approval prompts vary; review any request before allowing it, and review edits regardless of approval settings.</p>}
+    {step === 5 && <p>Point out the send dropdown in the current UI. Steer redirects current work, queue waits until it finishes, and stopping does not roll back actions that already happened.</p>}
+  </div>
+</Slide>
