@@ -64,6 +64,8 @@ for the selected edition, not cumulative completion of all editions.
 
 <!-- COMPLETION_BADGE_PLACEHOLDER -->
 ![Course Progress](https://img.shields.io/badge/GitHub%20Copilot%20MAP%20Course-In%20Progress-lightgrey?style=for-the-badge&logo=github)
+
+Automated results: **v3** (latest recorded run).
 <!-- END_COMPLETION_BADGE -->
 
 ---
