@@ -1,5 +1,5 @@
 ---
-import agenda from '../data/agenda.json';
+import agenda from '../data/agenda-v3.json';
 import { scheduleAgenda } from '../data/schedule.mjs';
 import { Font } from 'astro:assets';
 import RobotAnimation from '../components/RobotAnimation.astro';
@@ -45,8 +45,9 @@ const items = scheduleAgenda(agenda);
         </details>
       </section>
       <section class="container versions" id="versions">
-        <div class="section-heading"><div><p class="eyebrow">Choose your edition</p><h2>Course presentations</h2></div><p>Same hands-on course, two points in its evolution.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">Choose your edition</p><h2>Course presentations</h2></div><p>Start with Version 3, or revisit an earlier edition.</p></div>
         <div class="version-grid">
+          <a class="version-card" href="/presentations/v3/"><span class="version-number">03</span><span class="card-title">Version 3 · Recommended</span><span class="card-description">Review-led improvements: clearer onboarding, evidence-based comparisons, safer agent guidance and delivery support.</span><span class="card-bottom"><span>Current edition · Start here</span><span aria-hidden="true">↗</span></span></a>
           <a class="version-card" href="/presentations/v1/"><span class="version-number">01</span><span class="card-title">Version 1</span><span class="card-description">The original Draft 5 course, including its original presenter notes and terminology.</span><span class="card-bottom"><span>Original course · 36 slides</span><span aria-hidden="true">↗</span></span></a>
           <a class="version-card" href="/presentations/v2/"><span class="version-number">02</span><span class="card-title">Version 2</span><span class="card-description">The course updated with participant feedback, clearer walkthroughs, breaks and practical examples.</span><span class="card-bottom"><span>Revised course</span><span aria-hidden="true">↗</span></span></a>
         </div>

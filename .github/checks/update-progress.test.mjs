@@ -12,6 +12,7 @@ async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), "course-progress-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, ".github", "completion"), { recursive: true });
+  await writeFile(path.join(root, ".github", "course-version"), "v3\n");
   await writeFile(path.join(root, "README.md"), "# Course\n<!-- COMPLETION_BADGE_PLACEHOLDER -->\nold badge\n<!-- END_COMPLETION_BADGE -->\n");
   return root;
 }
@@ -30,6 +31,7 @@ test("records all passed exercises and removes a marker and badge after a regres
     assert.ok((await stat(path.join(root, ".github", "completion", `exercise-${number}.complete`))).isFile());
   }
   assert.match(await readFile(path.join(root, "README.md"), "utf8"), /Course-Complete/);
+  assert.match(await readFile(path.join(root, "README.md"), "utf8"), /Automated results: \*\*v3\*\*/);
 
   const statuses = Array(8).fill("success");
   statuses[3] = "failure";
@@ -37,6 +39,16 @@ test("records all passed exercises and removes a marker and badge after a regres
   await assert.rejects(stat(path.join(root, ".github", "completion", "exercise-4.complete")), { code: "ENOENT" });
   assert.ok((await stat(path.join(root, ".github", "completion", "exercise-3.complete"))).isFile());
   assert.match(await readFile(path.join(root, "README.md"), "utf8"), /In%20Progress/);
+});
+
+test("rejects an invalid edition before changing progress", async (t) => {
+  const root = await fixture(t);
+  await writeFile(path.join(root, ".github", "course-version"), "unknown");
+  const result = update(root, Array(8).fill("success"));
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Set .github\/course-version/);
+  assert.match(await readFile(path.join(root, "README.md"), "utf8"), /old badge/);
+  await assert.rejects(stat(path.join(root, ".github", "completion", "exercise-1.complete")), { code: "ENOENT" });
 });
 
 test("rejects cancelled results without changing existing progress", async (t) => {

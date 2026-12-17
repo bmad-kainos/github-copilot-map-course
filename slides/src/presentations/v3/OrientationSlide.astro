@@ -1,0 +1,23 @@
+---
+import Slide from '../../components/Slide.astro';
+import Baseline from '../OrientationSlide.astro';
+const { step } = Astro.props;
+---
+{![1, 4].includes(step) ? <Baseline step={step} /> :
+<Slide number={`orientation-${step}`} title={step === 1 ? 'Open Copilot. Choose your session target.' : 'Give context. Stay in control.'} eyebrow="Session 1 · Getting started · Before Exercise 1" level="beginner">
+  {step === 1 ? <>
+    <div class="orientation-visual">
+      <div><p class="slide-intro">The model generates; the harness coordinates context and tools.</p><p><strong>Chat:</strong> open the title-bar Toggle Chat menu → Open Chat. Sign in with your Copilot account.</p><p><strong>Agents window:</strong> create a session and select Copilot as the <strong>session target (harness)</strong>. Choose Ask or Agent separately, then the model.</p></div>
+      <figure><img src="/ui-examples/harness-selector.png" alt="Example session target picker with Copilot selected as the harness, separate from the agent role and model." /><figcaption>Example session-target controls; the Chat layout may differ.<br /><a href="https://code.visualstudio.com/docs/agents/run/chat-view">Microsoft VS Code docs</a> · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
+    </div>
+    <p class="callout">Start a fresh Ask chat: “Explain what a test assertion does.” If controls differ or access fails, pause and ask the host.</p>
+  </> : <>
+    <div class="cards two"><article><strong>Relevant context</strong><p>Attach the test file, failure and expected behaviour. Never include secrets or sensitive data.</p></article><article><strong>Permissions</strong><p>Read any approval request. Review edits and test results even when no prompt appears.</p></article></div>
+    <p class="callout">Keep your organisation's approved permission settings. Do not enable broader access just to get through an exercise.</p>
+  </>}
+  <div slot="notes">
+    {step === 1 ? <p>Demonstrate the supported delivery path before sending learners into an exercise. Confirm sign-in, then point separately to Copilot as the session target/harness, Ask or Agent as the role, and the model picker. In Chat the session target may be offered through New Chat controls; follow the current UI and stop for host assistance if unavailable.</p> : <p>Demonstrate attaching only the relevant test file, failure and expected behaviour. Check attachments for secrets or sensitive data before sending. Show how to read an approval request and inspect the resulting diff and tests; keep approved permission settings and call the host rather than broadening access.</p>}
+    <p>Ask/Agent are the course teaching scope. Request an explicit plan when needed; do not promise an automatic approval step. Permissions and session targets are separate from selecting a model.</p>
+    {step === 1 && <p>Retained product screenshots on adjacent slides are examples with source attribution, not proof that each account offers those controls. Verify their currency in the delivery build; do not invent a capture date.</p>}
+  </div>
+</Slide>}

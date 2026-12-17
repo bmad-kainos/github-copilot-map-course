@@ -19,5 +19,21 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin'],
     },
+    {
+      provider: fontProviders.google(),
+      name: 'Barlow',
+      cssVariable: '--font-presentation-heading',
+      weights: [700],
+      styles: ['normal'],
+      subsets: ['latin'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Nunito Sans',
+      cssVariable: '--font-presentation-body',
+      weights: [300],
+      styles: ['normal'],
+      subsets: ['latin'],
+    },
   ],
 });

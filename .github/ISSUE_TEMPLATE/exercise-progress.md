@@ -7,6 +7,10 @@ labels: ["progress"]
 
 ## My Progress
 
+Selected edition: <!-- v1, v2 or v3, matching .github/course-version -->
+For Version 3, use each exercise's `v3/README.md`. Observed comparisons in
+Exercise 3 must be attributed; they do not replace your working login tests.
+
 Tick each exercise after completing its README steps and passing its job in
 **Actions → Course checks** on your fork. For Exercise 8, the automated check
 only validates the agent files: also observe the orchestrator actually invoke

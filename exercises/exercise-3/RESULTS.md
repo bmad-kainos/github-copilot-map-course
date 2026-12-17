@@ -6,15 +6,16 @@
 > You must run and compare the models yourself; the check cannot observe that.
 
 **The task:** generate a Playwright login test + page object for the sample
-app, three times, using three different model tiers via the **model picker**.
+app three times, using Auto or Fusion, a fast model and a reasoning model.
+Available options and tiers depend on your account and settings.
 
 Valid demo credentials: `standard_user` / `secret_sauce`
 
 ---
 
-## Run 1 — Auto
+## Run 1 — Auto or Fusion
 
-- **Model shown in picker:** _(placeholder — e.g. "Auto")_
+- **Option and tier used:** _(placeholder — e.g. "Auto" or your Fusion tier)_
 - **Time to a working test:** _(placeholder)_
 - **Correctness / rework needed:** _(placeholder)_
 - **Notes:** _(placeholder)_

@@ -13,6 +13,7 @@
     { "title": "Customisation and context control", "minutes": 45 },
     { "title": "Break", "minutes": 15, "type": "break", "slideLabel": "Afternoon break", "afterSlide": 25 },
     { "title": "Agent mode and skills", "minutes": 55 },
-    { "title": "Subagents and custom agents", "minutes": 60 }
+    { "title": "Subagents and custom agents", "minutes": 60 },
+    { "title": "Wrap-up and AI-QA Framework", "minutes": 15 }
   ]
 }

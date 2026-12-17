@@ -7,8 +7,8 @@ Run the **same task** through **different Copilot model tiers** and see the
 trade-offs for yourself: speed vs. depth vs. cost. You'll do a small
 **Playwright "bake-off"** and record which model you'd choose and why.
 
-This is the heart of the **MAP** idea — **M**odel · **A**pproach · **P**rompt —
-picking the right model is a skill, not a default.
+This exercise follows the course's **Master · Accomplish · Progress** rhythm:
+learn about model choices, try them, and reflect on the results.
 
 ## The task (same for every model)
 Complete a Playwright page object and two end-to-end tests for the sign-in
@@ -34,26 +34,31 @@ The app under test is served locally (`starter/server.mjs`) — valid credential
 are `standard_user` / `secret_sauce`.
 
 ## Model tiers to compare
-Run the task **three times**, once per run, resetting the files each time —
-matching the deck's bake-off:
+Run the task **three times**, once per run, starting with the same files each
+time. Keep a copy of the original page object and test file before you begin
+so you can restore them between attempts without losing other work.
 
 | Run | Tier | When it shines |
 |-----|------|----------------|
-| 1 | **Auto** | Let Copilot choose; everyday flow and routine scaffolding |
+| 1 | **Auto or Fusion** | Let Copilot select a model or workflow; record which option and tier you used |
 | 2 | 🟢 **Fast / lightweight** | Low latency, high volume: boilerplate, page-object methods |
 | 3 | 🔴 **Reasoning / deep** | Test strategy, hard root-causes, tricky debugging |
 
-> There's also a 🟡 **Balanced** workhorse tier (Sonnet / GPT-4-class) you'll
-> often land on day-to-day. Model names change over time — match the *tier*,
-> not a specific name. Your Copilot model picker groups them by
-> speed/capability.
+> Auto and Fusion are different: Auto selects a model for a request, while
+> Fusion can use different workflows and may coordinate multiple models.
+> Availability and usage depend on your account and settings. There is also a
+> 🟡 **Balanced** tier for everyday work. Model names change over time — choose
+> from the options available to you rather than relying on a fixed list.
 
 ## Steps
-1. Open `starter/` and read `RESULTS.md`.
-2. **Run 1 — Auto.** Complete the page object + tests. Note time, quality, and
-   how much you had to correct it.
-3. Reset the files. **Run 2 — a Fast/lightweight model.**
-4. Reset the files. **Run 3 — a Reasoning model.**
+1. Open `starter/` and read [`RESULTS.md`](./RESULTS.md) in the exercise folder.
+   Keep copies of the original `starter/pages/LoginPage.ts` and
+   `starter/tests/login.spec.ts` before changing them.
+2. **Run 1 — Auto or Fusion**, whichever is available. Record your choice and
+   tier, then complete the page object + tests. Note time, quality, and how
+   much you had to correct it.
+3. Restore the two original files. **Run 2 — a Fast/lightweight model.**
+4. Restore the same originals. **Run 3 — a Reasoning model.**
 5. Fill in `RESULTS.md` with each run and a final **verdict** (which tier you'd
    reach for day-to-day, and when it's worth stepping up).
 

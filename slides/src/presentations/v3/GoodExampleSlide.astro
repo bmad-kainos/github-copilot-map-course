@@ -1,0 +1,18 @@
+---
+import Slide from '../../components/Slide.astro';
+import Baseline from '../GoodExampleSlide.astro';
+const { exercise, skill = false, orchestration = false, level } = Astro.props;
+const examples = {
+  2: { title: 'A report grounded in the results', content: 'Login: passed\nCheckout: failed — payment declined\nPassword reset: blocked — email unavailable\nTotals: 1 passed, 1 failed, 1 blocked', check: 'Check the same fictional evidence. A detailed prompt does not guarantee a correct report.' },
+  3: { title: 'Compare the evidence, not the label', content: 'Benchmark prompt: identical for each run\nMode, tools, approvals: held constant\nBaseline: app, config, package files and targets\nOption: Auto / Fusion effort / fixed model\nEvidence: performed or attributed observation\nFinish: own saved code; both login tests pass', check: 'Separate workflow choices from fixed-model comparisons. Record observed conditions and any differences; keep your own passing solution, not a host or pair copy.' },
+  6: { title: 'Instructions a team can verify', content: '# Project standards\n- Use precise types; avoid any.\n- Test new behaviour and edge cases.\n- Handle errors explicitly.\n- Format money as GBP.', check: 'Confirm discovery; repeat the request in fresh Chat. Apply and save the reviewed export in the starter, or inspect the Agent diff. Run checks; inline completions are not the comparison.' },
+  8: { title: 'A read-only reviewer with a clear job', content: '---\nname: code-reviewer\ndescription: Review the target against its safe contract.\ntools: [read, search]\n---\n# Role\nRead-only reviewer; do not modify the target.\n# Instructions\nRank findings; cite evidence and contract clauses.', check: 'Tools restrict the role. Keep C1 as source evidence; map C2-C6 assertions to the contract. Pass findings to the test writer.' },
+};
+const example = examples[exercise];
+---
+{!example || skill || orchestration ? <Baseline exercise={exercise} skill={skill} orchestration={orchestration} level={level} qualifySource={exercise === 5 || skill} /> :
+<Slide number={`good-${exercise}`} title={example.title} eyebrow={`Exercise ${exercise} · What good looks like`} level={level}>
+  <div class="good-example"><figure><figcaption>Version 3 · illustrative review example</figcaption><pre><code>{example.content}</code></pre></figure><div class="good-example-review"><strong>What to look for</strong><p>{example.check}</p></div></div>
+  <p class="example-provenance">Instructor-authored illustration, not a Copilot transcript or proof of learner activity.</p>
+  <div slot="notes"><p>Show after the exercise. Ask learners what evidence supports their conclusion and what remains uncertain. Use the Version 3 guide; keep observations separate from performed work.</p></div>
+</Slide>}

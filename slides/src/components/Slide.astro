@@ -1,5 +1,5 @@
 ---
-const { number, title, eyebrow, original = false, level, nextLevel = false } = Astro.props;
+const { number, title, eyebrow, original = false, level, nextLevel = false, class: className } = Astro.props;
 const levels = [
   { id: 'beginner', label: 'Beginner' },
   { id: 'intermediate', label: 'Intermediate' },
@@ -8,7 +8,7 @@ const levels = [
 const levelLabel = levels.find((item) => item.id === level)?.label;
 if (level && level !== 'all' && !levelLabel) throw new Error(`Unknown level: ${level}`);
 ---
-<section class:list={['slide', { original }]} data-slide-number={number} data-level={level} aria-label={`Slide ${number}`}>
+<section class:list={['slide', className, { original }]} data-slide-number={number} data-level={level} aria-label={`Slide ${number}`}>
   {level ? <div class="slide-meta">
     {eyebrow && <p class="slide-eyebrow">{eyebrow}</p>}
     <div class="level-indicator" role="group" aria-label={level === 'all' ? 'Course content: all levels' : `${nextLevel ? 'Next' : 'Current'} level: ${levelLabel}`}>

@@ -5,8 +5,10 @@ The hands-on exercise repository for the **Kainos GitHub Copilot MAP course**.
 ## Course slides
 
 The Astro presentations live in [`slides/`](./slides/). Version 1 preserves
-the original Draft 5 slide text and presenter notes; Version 2 incorporates
-course feedback. To run the slides locally, use Node.js **22.22 or later**:
+the original Draft 5 slide text and presenter notes; Version 2 preserves the
+participant-feedback edition. **Version 3 is recommended** and applies the
+multi-perspective review findings, with versioned exercise guidance.
+To run the slides locally, use Node.js **22.22 or later**:
 
 ```bash
 npm install
@@ -17,12 +19,16 @@ npm run slides:dev
 Open the address printed by Astro. Use `npm run slides:build` to build the
 site. The slides have their own dependencies and lockfile, so the exercises
 and their checks still use the Node.js version described below.
+The supplied Codespace uses Node.js 20 for exercises and cannot run Astro
+without switching to Node.js 22.22 or later and installing the separate slide
+dependencies above. Participants do not need to run the slide site.
 Use **Open presenter view** for a separate, synchronised window with speaker
 notes; share the original presentation window with participants.
 The example agenda, start time and presenter are editable in
-[`slides/src/data/agenda.json`](./slides/src/data/agenda.json); its times are
+[`slides/src/data/agenda-v3.json`](./slides/src/data/agenda-v3.json) for Version 3
+and [`slides/src/data/agenda.json`](./slides/src/data/agenda.json) for Version 2; their times are
 illustrative, not a confirmed event schedule. Add a `presenter` to an item
-to override the default presenter for that session. Version 2 inserts each
+to override the default presenter for that session. Versions 2 and 3 insert each
 agenda break after the original slide number in its `afterSlide` field; edit
 `slideLabel` and `minutes` to change the displayed break label and duration.
 Local instructor walkthrough files can be kept in the Git-ignored
@@ -35,13 +41,26 @@ completion all the way to orchestrating custom AI agents. Each session follows
 the **MAP** model — **M**aster (short theory) → **A**ccomplish (hands-on) →
 **P**rogress (recap + what's next) — and is roughly **70% hands-on**.
 
-The repository defaults to **Version 2**. The presentations share the same
-exercises except for Exercise 2. To follow Version 1, change
-[`.github/course-version`](./.github/course-version) from `v2` to `v1` in your
-fork. This selects the Exercise 2 check both locally and in GitHub Actions;
-commit the setting along with your exercise work. Switch it back to `v2` for
-the revised activity. The badge records results for the currently selected
-version, not completion of both versions.
+The repository defaults to **Version 3**. Set
+[`.github/course-version`](./.github/course-version) to `v1`, `v2` or `v3` in your
+fork and commit that setting with your work. Local and GitHub Actions checks
+use the same selection; invalid values fail explicitly.
+
+- **V3:** use the course-map links below. The guides reuse unchanged starters,
+  add a separate Exercise 3 reflection and an Exercise 8 contract/target.
+- **V2:** use the original exercise READMEs, except
+  [Exercise 2 V2](./exercises/exercise-2/v2/README.md).
+- **V1:** use the original exercise READMEs, including
+  [Exercise 2's CSV task](./exercises/exercise-2/README.md).
+
+The original READMEs for
+[1](./exercises/exercise-1/README.md), [3](./exercises/exercise-3/README.md),
+[4](./exercises/exercise-4/README.md), [5](./exercises/exercise-5/README.md),
+[6](./exercises/exercise-6/README.md), [7](./exercises/exercise-7/README.md) and
+[8](./exercises/exercise-8/README.md) remain available for V1/V2.
+Selecting an edition does not replace learner files. Review existing root
+instructions/agents before adapting them. The badge records automated results
+for the selected edition, not cumulative completion of all editions.
 
 <!-- COMPLETION_BADGE_PLACEHOLDER -->
 ![Course Progress](https://img.shields.io/badge/GitHub%20Copilot%20MAP%20Course-In%20Progress-lightgrey?style=for-the-badge&logo=github)
@@ -52,9 +71,10 @@ version, not completion of both versions.
 ## Before you start
 
 - A **GitHub account** (a personal account is fine — you will fork this repo to it).
-- A **GitHub Copilot licence** enabled on your account. Some model tiers depend
-  on your org's plan — request access via IT if you don't already have it.
-  You will explore model tiers in Exercise 3.
+- A **GitHub Copilot licence** enabled on your account. Model and workflow
+  choices depend on your plan and organisation policy. Exercise 3 provides an
+  attributed-observation path for unavailable comparison choices; ask the host
+  rather than broadening access.
 - **VS Code** with the **GitHub Copilot** and **GitHub Copilot Chat** extensions
   installed, **or** a browser — a one-click Codespace needs nothing local at all.
   Update VS Code and the extensions to a current stable version before the
@@ -70,7 +90,9 @@ version, not completion of both versions.
 
 ## Two ways in — pick either
 
-Every exercise works **identically** in both paths.
+Both paths provide the exercise environment. Feature availability is not
+guaranteed identical: preflight actual model access, agent discovery and
+delegation with the host using the [V3 facilitator guide](./docs/v3/FACILITATOR.md).
 
 ### Path A — One-click GitHub Codespace (zero local setup)
 
@@ -115,14 +137,14 @@ Every exercise works **identically** in both paths.
 
 | # | Exercise | Level | ~Time | What you'll practise |
 |---|----------|-------|-------|----------------------|
-| 1 | [Your first Copilot suggestions](./exercises/exercise-1/README.md) | 🟢 Beginner | ~15m | Inline completions, alternative suggestions, `/explain`, `/fix` |
-| 2 | [Effective Prompting: Version 2](./exercises/exercise-2/v2/README.md) ([Version 1](./exercises/exercise-2/README.md)) | 🟢 Beginner | ~25m | Compare three reports from increasingly specific prompts |
-| 3 | [Choosing the Right Model](./exercises/exercise-3/README.md) | 🟢 Beginner | ~30m | Model picker, tier trade-offs (Playwright bake-off) |
-| 4 | [Copilot in Your Daily Workflow](./exercises/exercise-4/README.md) | 🟡 Intermediate | ~40m | TDD with `/tests`, `/fix`, `/doc`, runner script |
-| 5 | [Beyond Functional Testing](./exercises/exercise-5/README.md) | 🟡 Intermediate | ~30m | Accessibility (axe-core), WCAG fixes, defect report |
-| 6 | [Customisation & Context Control](./exercises/exercise-6/README.md) | 🟡 Intermediate | ~30m | `.github/copilot-instructions.md`, context shaping |
-| 7 | [Agent Mode & Skills](./exercises/exercise-7/README.md) | 🔴 Advanced | ~40m | One prompt → REST endpoint + tests + OpenAPI |
-| 8 | [Subagents & Custom Agents](./exercises/exercise-8/README.md) | 🔴 Advanced | ~45m | Custom `.agent.md` agents, orchestration |
+| 1 | [Your first Copilot suggestions · V3](./exercises/exercise-1/v3/README.md) | 🟢 Beginner | ~15m | Inline completions, alternatives where available, explanations and fixes |
+| 2 | [Effective Prompting · V3](./exercises/exercise-2/v3/README.md) | 🟢 Beginner | ~25m | Compare three reports from increasingly specific prompts |
+| 3 | [Model choices and workflows · V3](./exercises/exercise-3/v3/README.md) | 🟢 Beginner | ~30m | Fixed benchmark, model/workflow trade-offs and attributed evidence |
+| 4 | [Daily workflow · V3](./exercises/exercise-4/v3/README.md) | 🟡 Intermediate | ~40m | Test first, fix, document and verify a summary |
+| 5 | [Beyond Functional Testing · V3](./exercises/exercise-5/v3/README.md) | 🟡 Intermediate | ~30m | Accessibility findings, WCAG fixes, defect report |
+| 6 | [Context control · V3](./exercises/exercise-6/v3/README.md) | 🟡 Intermediate | ~30m | Project instructions and fresh Chat comparisons |
+| 7 | [Agent workflow · V3](./exercises/exercise-7/v3/README.md) | 🔴 Advanced | ~40m | One prompt → REST endpoint + tests + OpenAPI |
+| 8 | [Custom agents · V3](./exercises/exercise-8/v3/README.md) | 🔴 Advanced | ~45m | Read-only reviewer, safe contract and actual delegation |
 
 Difficulty ramps **3 Beginner → 3 Intermediate → 2 Advanced**.
 
@@ -194,13 +216,13 @@ the latest commit.
 | Exercise | Automated verification |
 |----------|------------------------|
 | 1 | Utility behaviour, including the average calculation, plus TypeScript checking |
-| 2 | Version 2: three non-empty reports and completed reflection fields; Version 1: the three CSV filters and completed reflection |
-| 3 | Both learner-written login tests without skips, an independent page-object login check, and completed model-comparison fields |
+| 2 | Versions 2/3: three non-empty reports and completed reflection in the shared V2 activity; Version 1: CSV filters and reflection |
+| 3 | Both active login tests, independent page-object behaviour, and reflection; V3 also requires benchmark, execution conditions and structured performed/observed attribution |
 | 4 | The new API operation and JSDoc, at least six passing learner tests without skips or pending tests, and accurate summary output for passing and failing runs |
 | 5 | The learner's accessibility tests, an independent critical/serious axe scan, keyboard access and activation of both cart buttons, and a non-empty defect report |
 | 6 | At least three instruction bullets, exported GBP formatting behaviour, and TypeScript checking |
 | 7 | Independent deletion/status/error checks, at least seven passing learner tests without skips or pending tests, and the OpenAPI delete operation's 204/404 responses |
-| 8 | Three agent definitions in the repository-root `.github/agents/` folder, YAML frontmatter with names/descriptions, role/instruction text, and no TODO markers |
+| 8 | Three root agent definitions, names/descriptions, role/instruction text and no TODOs; V3 also requires the reviewer's read-only tools |
 
 A green check confirms the tested requirements, not every aspect of your work.
 Review your generated code, tests, reflections, and reports yourself. In
@@ -208,8 +230,15 @@ particular, **Exercise 8's check does not invoke Copilot or any agent**: run the
 orchestrator and observe both subagents yourself before calling it complete.
 The badge records automated results, not proof of that manual run.
 
-For Version 2 Exercise 2, verify the report content and prompt comparison
+For Versions 2/3 Exercise 2, verify the report content and prompt comparison
 yourself: the automated check does not evaluate their accuracy or quality.
+V3 Exercise 3's observed comparisons require honest attribution and human review;
+the check cannot establish authorship, actual model use, clean baselines,
+consistent execution conditions or truth of observations. Follow the V3 guide
+to protect your own passing implementation between performed comparisons.
+For V3 Exercise 5, complete the keyboard-assertion TODO and demonstrate its
+pass/fault/restored-pass behaviour in an isolated copy; a test's name alone
+does not establish that its assertion can detect a fault.
 
 ### Show it off
 
@@ -247,16 +276,30 @@ GUARDRAILS.md                  # responsible-use & security guardrails
 
 ## Facilitator notes
 
-- Delivered live as **8 sessions** (~30–80 min each), roughly **70% hands-on /
-  30% theory**, following the MAP structure.
-- Participants fork to their **personal** GitHub accounts and work at their own
-  pace; a recommended cadence is ~1 week between sessions so learners use
-  Copilot on real work in between.
+- For Version 3, use the [preflight, run-of-show and paired breakout protocol](./docs/v3/FACILITATOR.md).
+  The older editions remain selectable; do not treat their historical product
+  descriptions as the latest guidance.
+- Choose a format: run the eight sessions as the illustrative full-day agenda
+  (09:00–16:45, including breaks and wrap-up), or spread them over separate
+  sessions. For the latter, around a week between sessions gives learners time
+  to practise on real work. Adjust timings to the group.
+- Participants fork to their **personal** GitHub accounts. The sessions follow
+  the MAP structure and aim for roughly **70% hands-on / 30% theory**.
+- In the wrap-up, introduce the
+  [Kainos AI-QA Framework](https://github.com/KainosSoftwareLtd/ai-qa-framework):
+  show its README and an agent or skill, connect them to the course, and invite
+  participants to explore a suitable testing task. Kainos GitHub access is
+  required. Leave time for questions and feedback.
 - Run `npm run test:checks` from the repository root after changing verification
-  code. The **Verify course checks** job runs these regression tests too.
+  code. Install Chromium first with
+  `npm run test:install --workspace=exercises/exercise-3/starter`.
+  The **Verify course checks** job runs these regression tests too.
+- Run `npm --prefix slides run test:editions` after presentation changes.
+  It builds all three routes and checks the frozen V1/V2 content/notes against
+  their pre-V3 baselines, plus the V3 entry points and corrected claims.
 - GitHub Actions installs dependencies with `npm ci` and installs Chromium for
-  Exercises 3 and 5. Exercise jobs run independently; only the final job writes
-  progress, using the results from that run.
+  the verification tests and Exercises 3 and 5. Exercise jobs run independently;
+  only the final job writes progress, using the results from that run.
 - Exercise 8 needs a live demonstration or learner observation of the actual
   delegation. Its green configuration check alone is not evidence that the
   pipeline ran successfully.

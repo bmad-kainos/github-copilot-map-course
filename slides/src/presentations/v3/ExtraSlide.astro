@@ -1,0 +1,20 @@
+---
+import Slide from '../../components/Slide.astro';
+import Baseline from '../ExtraSlide.astro';
+const { number, level } = Astro.props;
+---
+{![11,34].includes(number) ? <Baseline number={number} level={level} /> :
+<Slide number={`${number}a`} title={number === 11 ? 'Fusion is a workflow choice' : 'Keep practising with AI-QA'} eyebrow={number === 11 ? 'Session 3 · Models and workflows' : 'Course wrap-up · Transfer to your work'} level={level}>
+  {number === 11 ? <>
+    <div class="cards two"><article><strong>Auto</strong><p>Routes a request to one model based on the task and availability.</p></article><article><strong>Fusion</strong><p>Chooses models and an execution pattern; may draft, review and revise with multiple models.</p></article></div>
+    <p class="callout">Fusion is not a fixed model class. Record the effort level and model information shown; availability and usage depend on your account.</p>
+  </> : <>
+    <p class="slide-intro">Choose one real testing task to take beyond this course.</p>
+    <div class="cards two"><article><strong>See the connection</strong><p>AI-QA combines project-aware QA guidance, specialist agents and reusable skills for Copilot.</p></article><article><strong>Your next step</strong><p>Choose a relevant workflow, supply safe project context and decide how you will verify the result.</p></article></div>
+    <p class="callout"><a href="https://github.com/KainosSoftwareLtd/ai-qa-framework">Kainos AI-QA Framework ↗</a> · Kainos GitHub access required. No access? Use the course examples and ask the host about the approved access route.</p>
+  </>}
+  <div slot="notes">
+    {number === 11 ? <p>Use https://docs.github.com/en/copilot/concepts/models/copilot-fusion for current behaviour and effort levels. Do not call Fusion Fast a user-selectable model. Show the model information offered on the response where available; record a workflow comparison, not isolated model capability. Omit promotions and fixed prices.</p> :
+    <p>Precheck your authorised access. Show the README and one appropriate agent or skill only to an authorised audience. If access is unavailable, explain the concepts with the course-authored instructions and agent examples instead; do not expose internal files or invent approved materials. Each learner names a testing task, safe input and verification step. Reserve space for questions and feedback. Watching is observation, not hands-on framework use.</p>}
+  </div>
+</Slide>}

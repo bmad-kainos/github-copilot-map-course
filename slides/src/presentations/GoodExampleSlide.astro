@@ -1,7 +1,7 @@
 ---
 import Slide from '../components/Slide.astro';
 
-const { exercise, skill = false, orchestration = false, level } = Astro.props;
+const { exercise, skill = false, orchestration = false, level, qualifySource = false } = Astro.props;
 const examples = {
   1: {
     section: 'Introduction to Copilot',
@@ -160,6 +160,7 @@ const example = skill ? skillExample : orchestration ? orchestrationExample : ex
       <ul>{example.checks.map((check) => <li>{check}</li>)}</ul>
       {exercise === 5 && <figure class="good-example-evidence"><img src="/ui-examples/accessibility-report.png" alt="Two product image elements without alt attributes." /><figcaption>Original scan evidence, captured in an instructor-authored report.</figcaption></figure>}
       {example.source && <a href={example.source}>{example.sourceLabel} ↗</a>}
+      {qualifySource && example.source && <p class="example-provenance">Kainos GitHub access required. No access? Use this slide's example and ask the host for the approved access route.</p>}
     </div>
   </div>
   <p class="example-provenance">{example.note}</p>

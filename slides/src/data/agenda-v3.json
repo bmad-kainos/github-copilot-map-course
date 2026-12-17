@@ -1,0 +1,19 @@
+{
+  "label": "Version 3 · Example full-day agenda",
+  "startTime": "09:00",
+  "presenter": "Barry Madine",
+  "items": [
+    { "title": "Welcome and introduction to Copilot", "minutes": 30 },
+    { "title": "Effective prompting", "minutes": 40 },
+    { "title": "Break", "minutes": 15, "type": "break", "slideLabel": "Morning break", "afterSlide": 10 },
+    { "title": "Choosing models and workflows", "minutes": 45 },
+    { "title": "Copilot in your daily workflow", "minutes": 55 },
+    { "title": "Lunch", "minutes": 45, "type": "break", "slideLabel": "Lunch", "afterSlide": 19 },
+    { "title": "Beyond functional testing", "minutes": 45 },
+    { "title": "Customisation and context control", "minutes": 45 },
+    { "title": "Break", "minutes": 15, "type": "break", "slideLabel": "Afternoon break", "afterSlide": 25 },
+    { "title": "Agent mode and skills", "minutes": 55 },
+    { "title": "Subagents and custom agents", "minutes": 60 },
+    { "title": "Wrap-up and AI-QA Framework", "minutes": 15 }
+  ]
+}

@@ -23,6 +23,8 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
+      - name: Install Chromium for verification tests
+        run: npx playwright install --with-deps chromium
       - run: npm run test:checks
   exercise-1:
     uses: ./.github/workflows/check-exercise.yml

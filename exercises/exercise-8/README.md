@@ -77,6 +77,39 @@ frontmatter errors before continuing.
 
 ✅ **Done when:** the agent produces runnable tests and no TODO markers remain.
 
+### Example: running a generated TypeScript test
+
+Install the course dependencies from the repository root with `npm install`
+first. As a starting point, create `starter/tests/review-target.test.ts` with:
+
+```typescript
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { getNthItem } from "../review-target.js";
+
+test("returns the requested item", () => {
+  assert.equal(getNthItem(["first"], 0), "first");
+});
+
+test("rejects a negative index", () => {
+  assert.throws(() => getNthItem(["first"], -1), RangeError);
+});
+```
+
+From the **repository root**, run:
+
+```bash
+node --import tsx --test exercises/exercise-8/starter/tests/review-target.test.ts
+```
+
+The first test passes and the second fails against the intentionally unsafe
+starter: it returns `undefined` instead of rejecting the invalid index. The
+non-zero exit is expected; it is evidence to review, not a setup failure.
+This is one illustrative expectation, not a complete security test suite or
+proof that the agent ran. Ask the test writer to generate and explain further
+tests from the review findings, then run and review those too. Keep the
+starter unchanged for the agent review.
+
 ---
 
 ## Part 3 — Build the orchestrator (~15 min)
