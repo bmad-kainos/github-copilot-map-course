@@ -67,10 +67,13 @@ async function checkFailureSummary(starter, counts) {
   }
 }
 
-async function checkResults(number) {
-  const results = await read(exercise(number, "RESULTS.md"));
+async function checkResults(number, parts = [], requiredFields = []) {
+  const results = await read(exercise(number, ...parts, "RESULTS.md"));
   const answers = results.split("\n").filter((line) => !line.trimStart().startsWith(">")).join("\n");
   assert.doesNotMatch(answers, /_\(placeholder[^)]*\)_/i, "Complete all RESULTS.md placeholders.");
+  for (const field of requiredFields) {
+    assert.ok(answers.split("\n").some((line) => line.trim().startsWith(`**${field}**`)), `Keep this RESULTS.md field: ${field}`);
+  }
   const lines = answers.split("\n");
   let questions = 0;
   for (let index = 0; index < lines.length; index++) {
@@ -104,7 +107,7 @@ async function check1() {
   npm("run", "typecheck", "--workspace=exercises/exercise-1/starter");
 }
 
-async function check2() {
+async function check2V1() {
   const module = await import(pathToFileURL(exercise(2, "starter", "csv-parser.ts")).href);
   const csv = "testName,status\nlogin test,passed\ncheckout test,failed\n";
   for (const name of ["filterCsvAttempt1", "filterCsvAttempt2", "filterCsvAttempt3"]) {
@@ -114,6 +117,31 @@ async function check2() {
     assert.deepEqual(module[name](" testName , status \n login , passed\n\n checkout , failed \n", "status", "failed"), [{ testName: "checkout", status: "failed" }], `${name} must trim whitespace and ignore blank lines.`);
   }
   await checkResults(2);
+}
+
+async function check2V2() {
+  for (const name of ["report-1.md", "report-2.md", "report-3.md"]) {
+    const report = await read(exercise(2, "v2", name));
+    const body = report.replace(/<!--[\s\S]*?-->/g, "").split("\n")
+      .filter((line) => !/^\s*#{1,6}\s/.test(line)).join("\n");
+    assert.match(body, /[\p{L}\p{N}]/u, `${name} needs report content, not just a heading.`);
+    assert.doesNotMatch(report, /_\(placeholder[^)]*\)_/i, `Complete ${name}.`);
+  }
+  await checkResults(2, ["v2"], [
+    "Attempt 1 prompt:",
+    "Attempt 2 prompt and what changed:",
+    "Attempt 3 prompt and what changed:",
+    "Which report was most useful, and why?",
+    "What will you do differently next time?",
+  ]);
+}
+
+async function check2() {
+  const version = (await read(path.join(root, ".github", "course-version"))).trim();
+  assert.ok(version === "v1" || version === "v2", "Set .github/course-version to v1 or v2.");
+  console.log(`Checking Exercise 2 for ${version}.`);
+  if (version === "v1") await check2V1();
+  else await check2V2();
 }
 
 async function withBrowser(test) {

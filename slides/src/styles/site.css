@@ -128,6 +128,18 @@ footer { color: var(--muted); border-top: 1px solid var(--rule); margin-top: 5re
   letter-spacing: .1em;
   line-height: 1.35;
 }
+.slide-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem 1rem; }
+.slide-meta .slide-eyebrow { flex: 1 1 24rem; }
+.level-indicator { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; font-size: clamp(.65rem, .9cqw, .78rem); font-weight: 700; line-height: 1.2; }
+.level-badge { display: inline-flex; align-items: center; gap: .3em; padding: .35em .5em; border: 1px solid #d5dbe6; border-radius: 2em; color: #434d69; background: #fff; white-space: nowrap; }
+.level-badge.active { border: 2px solid #283583; padding: calc(.35em - 1px) calc(.5em - 1px); color: #1d2852; background: #eef1fa; }
+.level-badge small { padding-left: .15em; color: #283583; font-size: .75em; font-weight: 800; text-transform: uppercase; }
+.level-dot { width: .75em; height: .75em; flex: none; border-radius: 50%; }
+.level-beginner .level-dot { background: #2f913a; }
+.level-intermediate .level-dot { background: #d98b00; }
+.level-advanced .level-dot { background: #c83e3e; }
+.level-all { padding: .35em .4em; border-radius: .35em; color: #283583; background: #e8ecf8; white-space: nowrap; }
+.slide[data-slide-number="1"] .level-indicator { font-size: clamp(.75rem, 1.1cqw, .95rem); }
 .presentation-page[data-version="v2"] .slide h1 {
   max-width: 23em;
   margin: .55rem 0 1.15rem;
@@ -266,9 +278,27 @@ footer { color: var(--muted); border-top: 1px solid var(--rule); margin-top: 5re
 .harness-example figcaption { margin-top: .5em; color: #434d69; font-size: .68em; line-height: 1.4; }
 .orientation-visual img { display: block; width: 100%; max-height: 20rem; object-fit: contain; border-radius: .3rem; background: #191a1d; }
 .orientation-visual figcaption { margin-top: .5em; color: #434d69; font-size: .68em; line-height: 1.4; }
+.result-example { margin: 0; padding: .5rem; border: 1px solid #dfe4ea; border-radius: .65rem; background: white; }
+.result-example img { display: block; width: 100%; max-height: 12rem; object-fit: contain; }
+.result-example figcaption { margin-top: .35em; color: #434d69; font-size: .7em; line-height: 1.35; }
+.good-example { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.good-example figure { min-width: 0; margin: 0; overflow: hidden; border-radius: .65rem; background: #202a49; color: #f7faf8; }
+.good-example figcaption { padding: .6em .9em; background: #303e69; color: #d7edce; font: 700 .7em/1.3 ui-monospace, monospace; overflow-wrap: anywhere; }
+.presentation-page[data-version="v2"] .good-example pre { margin: 0; padding: 1em; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .7em; line-height: 1.48; }
+.good-example pre code { font-size: inherit; }
+.good-example-review { padding: 1em; border-top: 4px solid #61a83f; border-radius: .65rem; background: #fff; font-size: .9em; }
+.good-example-review strong { color: #283583; }
+.good-example-review ul { padding-left: 1.2em; }
+.good-example-review li + li { margin-top: .6em; }
+.good-example-review a { font-size: .85em; }
+.good-example .good-example-evidence { margin: 0 0 .6em; padding: .35em; border: 1px solid #dfe4ea; background: #fff; color: #434d69; }
+.good-example-evidence img { display: block; width: 100%; }
+.good-example .good-example-evidence figcaption { padding: .35em 0 0; background: none; color: #434d69; font: .7em/1.35 "Segoe UI", sans-serif; }
+.example-provenance { margin: .8em 0 0; color: #434d69; font-size: .7em; line-height: 1.4; }
 .micro-note { font-size: .85em; line-height: 1.4; }
 .presentation-page[data-version="v2"] .slide[data-slide-number^="break-"] { color: #fff; background: #283583; }
 .presentation-page[data-version="v2"] .slide[data-slide-number^="break-"] .slide-eyebrow { color: #c9efa9; }
+.presentation-page[data-version="v2"] .slide[data-slide-number^="break-"] .level-badge.active { border-color: #9cde72; background: #fff; }
 .presentation-page[data-version="v2"] .slide[data-slide-number^="break-"] h1 { color: #fff; font-size: clamp(3rem, 6cqw, 5.5rem); margin-bottom: .3em; }
 .break-layout { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
 .break-time { margin: 0; font-size: 1.35em; }
@@ -287,7 +317,7 @@ footer { color: var(--muted); border-top: 1px solid var(--rule); margin-top: 5re
   .presentation-page[data-version="v2"] .slide h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
   .presentation-page[data-version="v2"] .cards.two,
   .presentation-page[data-version="v2"] .cards.three,
-  .evidence-grid, .workflow, .tdd-track, .learning-path, .quality-spotlight, .toolbox, .orientation-visual { grid-template-columns: 1fr; }
+  .evidence-grid, .workflow, .tdd-track, .learning-path, .quality-spotlight, .toolbox, .orientation-visual, .good-example { grid-template-columns: 1fr; }
   .closing-layout { grid-template-columns: 1fr; }
   .workflow article:not(:last-child)::after, .tdd-track article:not(:last-child)::after { display: none; }
   .feedback-card { max-width: 12rem; }

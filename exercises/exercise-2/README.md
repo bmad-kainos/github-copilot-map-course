@@ -1,5 +1,9 @@
 # Exercise 2 — Effective Prompting
 
+> **Version 1:** this is the original CSV activity. Set `.github/course-version`
+> to `v1` for the local check and progress badge. Following Version 2? Use the
+> [test-report activity](./v2/README.md) instead and select `v2`.
+
 > **Session:** Effective Prompting · **Difficulty:** 🟢 Beginner · **Time:** ~25 min
 
 ## Goal

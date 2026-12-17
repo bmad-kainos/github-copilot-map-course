@@ -1,26 +1,20 @@
 ---
 import Slide from '../components/Slide.astro';
 import { slideContext } from '../data/slide-context.mjs';
-const { number } = Astro.props;
+const { number, level } = Astro.props;
 const titles = {
   9: 'One set of results. Three reports.',
-  21: 'Example · From evidence to report',
-  24: 'Walkthrough · Instructions in context',
-  26: 'Example · A real skill',
-  29: 'Example · A real orchestrator',
-  30: 'Inspect the agent hand-offs'
+  11: 'Copilot Fusion · Let Copilot choose',
+  30: 'From a review finding to a test'
 };
 ---
-<Slide number={`${number}a`} title={titles[number]} eyebrow={slideContext(number, true)}>
-  {number === 9 && <><div class="cards two"><article><strong>Synthetic sample input</strong><p>Login: passed<br />Checkout: failed — payment declined<br />Password reset: blocked — email unavailable</p></article><article><strong>Compare the reports</strong><p>Are the statuses and reasons correct? Is each result clear, useful and free from invented details?</p></article></div><p class="callout"><strong>Proposed V2 activity:</strong> the existing files and checker have not yet been updated. A more detailed prompt does not guarantee a better result.</p></>}
-  {number === 21 && <><div class="cards two"><article><strong>Before the fix</strong><p>Save the scan output, affected element and reproduction steps.</p></article><article><strong>After the fix</strong><p>Document expected versus actual behaviour, evidence and the applied fix.</p></article></div><p class="callout">AI-QA example: <a href="https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/skills/qa-bug-report/SKILL.md">qa-bug-report skill</a> · review the generated report.</p></>}
-  {number === 24 && <><div class="cards two"><article><strong>Instruction example</strong><pre>- Use clear function names{'\n'}- Document public functions{'\n'}- Format currency as GBP</pre></article><article><strong>Check</strong><p>Does the generated function handle pence, zero and the required export?</p></article></div><p class="callout">Illustrative standards only; write your own and review the result.</p></>}
-  {number === 26 && <><div class="cards two"><article><strong>AI-QA skill</strong><p><code>qa-design-scenarios</code> describes when to use it, inputs, reads and a procedure.</p></article><article><strong>In practice</strong><p>A skill gives an agent repeatable guidance; tools perform actions.</p></article></div><p class="callout"><a href="https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/skills/qa-design-scenarios/SKILL.md">View the AI-QA skill source</a></p></>}
-  {number === 29 && <><div class="cards two"><article><strong>AI-QA agent</strong><p><code>@qa</code> routes a request to a focused skill or workflow.</p></article><article><strong>Human control</strong><p>It defines hand-offs, evidence and approval gates rather than assuming permission.</p></article></div><p class="callout"><a href="https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/agents/qa.agent.md">View the AI-QA agent source</a> · This is an example of routing, not the course’s exact subagent pipeline.</p></>}
-  {number === 30 && <><p class="slide-intro">What should you look for in the live demo?</p><div class="evidence-grid"><article><span>01</span><strong>Reviewer findings</strong><p>What risk did it identify, and where?</p></article><article><span>02</span><strong>Generated tests</strong><p>Do the tests actually cover that risk?</p></article><article><span>03</span><strong>Delegation trace</strong><p>Did the orchestrator call both agents?</p></article></div><p class="callout"><strong>Example outputs to be added.</strong> Until then, inspect your own live run; the file check does not verify delegation.</p></>}
+<Slide number={`${number}a`} title={titles[number]} eyebrow={number === 11 ? 'Session 3 · Choosing a model · Copilot Fusion' : slideContext(number, true)} level={level}>
+  {number === 9 && <><div class="cards two"><article><strong>Synthetic sample input</strong><p>Login: passed<br />Checkout: failed — payment declined<br />Password reset: blocked — email unavailable</p></article><article><strong>Compare the reports</strong><p>Are the statuses and reasons correct? Is each result clear, useful and free from invented details?</p></article></div><p class="callout">A more detailed prompt does not guarantee a better result. Judge each report against the same evidence.</p></>}
+  {number === 11 && <><p class="slide-intro">Fusion chooses models and a workflow for your task, so you don’t have to choose every step.</p><div class="cards two"><article><strong>Auto</strong><p>Chooses one model per request based on the task and availability.</p></article><article><strong>Fusion</strong><p>May use one model or coordinate several to draft, review and revise.</p></article></div><p class="callout">A useful option for substantial tasks. Extra review can take longer and use more credits; options depend on your account and settings. <a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion">Learn about Fusion</a>.</p></>}
+  {number === 30 && <><p class="slide-intro"><strong>Review finding:</strong> user input is joined into a database request (SQL query). A safety test fails against the intentionally unsafe starter.</p><figure class="result-example"><img src="/ui-examples/review-result.png" alt="Highlighted test result: user input is embedded in the SQL statement, so the safety test fails." /><figcaption>Instructor-authored example from a real test run, not an agent transcript.</figcaption></figure><p class="callout">The test illustrates a finding, not an agent hand-off. Check chat activity to verify actual delegation.</p></>}
   <div slot="notes">
-    <p>Use this as a short walkthrough before the activity. Invite volunteers or chat questions and leave time for participants to compare their own outputs.</p>
-    {number === 21 && <p>The AI-QA source is a real reusable skill, not a claim that the course runs AI-QA. Its bug report template separates evidence, expected behaviour and actual behaviour and marks unknowns rather than inventing details.</p>}
-    {number === 29 && <p>The AI-QA agent is a real example from the referenced repository. It routes to skills and workflows; do not claim that it implements the same reviewer-to-test-writer pipeline as this exercise.</p>}
+    <p>Invite volunteers or chat questions and leave time for participants to compare their own outputs.</p>
+    {number === 11 && <p>Fusion and Auto are distinct. Fusion can use different execution patterns depending on the task and selected tier; not every request uses multiple models. In some Copilot sessions Fusion replaces Auto in the picker. Availability, tiers and usage depend on the account and organisation.</p>}
+    {number === 30 && <p>The screenshot is an instructor-authored review and test run against the intentionally unsafe starter, not evidence of agent delegation. A failing test can be the expected result here. Demonstrate and verify the actual hand-off separately.</p>}
   </div>
 </Slide>

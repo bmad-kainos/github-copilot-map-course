@@ -10,20 +10,21 @@ const titles = [
 ];
 if (!Number.isInteger(step) || !titles[step - 1]) throw new Error(`Unknown orientation slide: ${step}`);
 ---
-<Slide number={`orientation-${step}`} title={titles[step - 1]} eyebrow="Session 1 · Getting started · Before Exercise 1">
+<Slide number={`orientation-${step}`} title={titles[step - 1]} eyebrow="Session 1 · Getting started · Before Exercise 1" level="beginner">
   {step === 1 && <>
     <p class="slide-intro">The <strong>model</strong> generates responses. The <strong>harness</strong> coordinates the model, context and tools around your task.</p>
-    <figure class="harness-example"><img src="/ui-examples/harness-selector.png" alt="VS Code Agents window showing the session target selector open, with Copilot, Claude and Codex as example choices." /><figcaption>Choose <strong>Copilot</strong> as the session target. Your options may differ.<br /><a href="https://code.visualstudio.com/docs/agents/run/agent-harnesses#_select-a-harness">Microsoft VS Code docs</a> · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
+    <figure class="harness-example"><img src="/ui-examples/harness-selector.png" alt="VS Code Agents window showing the session target selector open, with Copilot, Claude and Codex as example choices." /><figcaption>In the Agents window, choose <strong>Copilot</strong> as the session target. Chat controls may differ.<br /><a href="https://code.visualstudio.com/docs/agents/run/agent-harnesses#_select-a-harness">Microsoft VS Code docs</a> · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
     <p class="callout">Changing the model does not change the harness.</p>
   </>}
   {step === 2 && <>
-    <p class="slide-intro">Choose the agent that fits what you want to do.</p>
-    <div class="cards two"><article><strong>Ask · understand</strong><p>“Explain this test and suggest edge cases.”</p><p>Answers using read-only tools.</p></article><article><strong>Agent · make changes</strong><p>“Add a test for an expired session and run it.”</p><p>Can edit files and use tools; review the result.</p></article></div>
-    <p class="callout">Select <strong>Ask</strong> or <strong>Agent</strong> in the chat’s agent picker. Plan is useful when you want an approach before making changes.</p>
+    <div class="orientation-visual">
+      <div><p class="slide-intro">Choose the agent that fits your task.</p><div class="cards"><article><strong>Ask · understand</strong><p>Explain a test or suggest edge cases using read-only tools.</p></article><article><strong>Agent · make changes</strong><p>Add a test and run it; review the changes and results.</p></article></div></div>
+      <figure><img src="/ui-examples/agent-picker.png" alt="Example Copilot agent picker showing Agent and Ask; Ask is highlighted." /><figcaption>Choose Ask or Agent in the chat picker; your options may differ.<br /><a href="https://code.visualstudio.com/blogs/2026/11/18/copilot-harness">Microsoft VS Code blog</a> · cropped · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
+    </div>
   </>}
   {step === 3 && <>
     <div class="orientation-visual">
-      <div><p class="slide-intro">The model is the AI that produces the response.</p><ol class="steps"><li>Open the model picker in chat.</li><li>Start with the available default or Auto.</li><li>Compare choices later in Exercise 3.</li></ol><p class="micro-note">Some models offer thinking effort. Defaults are a good start; more effort may take longer and use more credits.</p></div>
+      <div><p class="slide-intro">The model is the AI that produces the response.</p><ol class="steps"><li>Open the model picker in chat.</li><li>Start with the default, Auto or Fusion.</li><li>Compare choices later in Exercise 3.</li></ol><p class="micro-note">Some models offer thinking effort. Defaults are a good start; more effort may take longer and use more credits.</p></div>
       <figure><img src="/ui-examples/model-picker.png" alt="Example model picker showing several selectable models and a selected model." /><figcaption>Example only; your options may differ.<br /><a href="https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-chat">Microsoft VS Code docs</a> · cropped · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></figcaption></figure>
     </div>
   </>}

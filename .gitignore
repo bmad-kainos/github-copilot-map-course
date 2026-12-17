@@ -28,5 +28,8 @@ test-results/
 # Local instructor notes
 instructor-guide/
 
+# Local course walkthrough results
+.course-examples/
+
 # TypeScript cache
 *.tsbuildinfo

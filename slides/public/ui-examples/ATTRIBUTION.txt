@@ -9,6 +9,9 @@ https://code.visualstudio.com/docs/agent-customization/language-models#_change-t
 steering-menu.png: cropped from the Send button dropdown screenshot at
 https://code.visualstudio.com/docs/chat/chat-overview#_send-messages-while-a-request-is-running
 
+agent-picker.png: cropped screenshot from
+https://github.com/microsoft/vscode-docs/blob/main/blogs/2026/11/18/copilot-harness.md
+
 The documentation license does not grant rights to Microsoft trademarks.
 Screenshots are examples; their appearance and available options can change.
 

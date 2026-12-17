@@ -1,8 +1,8 @@
 ---
 import Slide from '../components/Slide.astro';
-const { item, next } = Astro.props;
+const { item, next, level } = Astro.props;
 ---
-<Slide number={`break-${item.afterSlide}`} eyebrow="Course agenda · Time to recharge" title={item.slideLabel || item.title}>
+<Slide number={`break-${item.afterSlide}`} eyebrow="Course agenda · Time to recharge" title={item.slideLabel || item.title} level={level} nextLevel>
   <div class="break-layout">
     <div>
       <p class="break-time">Around <strong>{item.minutes}</strong> minutes</p>

@@ -25,11 +25,23 @@ illustrative, not a confirmed event schedule. Add a `presenter` to an item
 to override the default presenter for that session. Version 2 inserts each
 agenda break after the original slide number in its `afterSlide` field; edit
 `slideLabel` and `minutes` to change the displayed break label and duration.
+Local instructor walkthrough files can be kept in the Git-ignored
+`.course-examples/` directory. Screenshots used by the slides live separately
+in `slides/public/ui-examples/`, so the built site does not depend on those
+local files. Refresh screenshots when the examples or product UI change.
 
 Work through **8 numbered exercises** that take you from your first inline
 completion all the way to orchestrating custom AI agents. Each session follows
 the **MAP** model — **M**aster (short theory) → **A**ccomplish (hands-on) →
 **P**rogress (recap + what's next) — and is roughly **70% hands-on**.
+
+The repository defaults to **Version 2**. The presentations share the same
+exercises except for Exercise 2. To follow Version 1, change
+[`.github/course-version`](./.github/course-version) from `v2` to `v1` in your
+fork. This selects the Exercise 2 check both locally and in GitHub Actions;
+commit the setting along with your exercise work. Switch it back to `v2` for
+the revised activity. The badge records results for the currently selected
+version, not completion of both versions.
 
 <!-- COMPLETION_BADGE_PLACEHOLDER -->
 ![Course Progress](https://img.shields.io/badge/GitHub%20Copilot%20MAP%20Course-In%20Progress-lightgrey?style=for-the-badge&logo=github)
@@ -104,7 +116,7 @@ Every exercise works **identically** in both paths.
 | # | Exercise | Level | ~Time | What you'll practise |
 |---|----------|-------|-------|----------------------|
 | 1 | [Your first Copilot suggestions](./exercises/exercise-1/README.md) | 🟢 Beginner | ~15m | Inline completions, alternative suggestions, `/explain`, `/fix` |
-| 2 | [Effective Prompting](./exercises/exercise-2/README.md) | 🟢 Beginner | ~25m | Prompt quality kata, iterating on output |
+| 2 | [Effective Prompting: Version 2](./exercises/exercise-2/v2/README.md) ([Version 1](./exercises/exercise-2/README.md)) | 🟢 Beginner | ~25m | Compare three reports from increasingly specific prompts |
 | 3 | [Choosing the Right Model](./exercises/exercise-3/README.md) | 🟢 Beginner | ~30m | Model picker, tier trade-offs (Playwright bake-off) |
 | 4 | [Copilot in Your Daily Workflow](./exercises/exercise-4/README.md) | 🟡 Intermediate | ~40m | TDD with `/tests`, `/fix`, `/doc`, runner script |
 | 5 | [Beyond Functional Testing](./exercises/exercise-5/README.md) | 🟡 Intermediate | ~30m | Accessibility (axe-core), WCAG fixes, defect report |
@@ -182,7 +194,7 @@ the latest commit.
 | Exercise | Automated verification |
 |----------|------------------------|
 | 1 | Utility behaviour, including the average calculation, plus TypeScript checking |
-| 2 | All three CSV filters, whitespace and blank-line handling, and completed reflection fields |
+| 2 | Version 2: three non-empty reports and completed reflection fields; Version 1: the three CSV filters and completed reflection |
 | 3 | Both learner-written login tests without skips, an independent page-object login check, and completed model-comparison fields |
 | 4 | The new API operation and JSDoc, at least six passing learner tests without skips or pending tests, and accurate summary output for passing and failing runs |
 | 5 | The learner's accessibility tests, an independent critical/serious axe scan, keyboard access and activation of both cart buttons, and a non-empty defect report |
@@ -195,6 +207,9 @@ Review your generated code, tests, reflections, and reports yourself. In
 particular, **Exercise 8's check does not invoke Copilot or any agent**: run the
 orchestrator and observe both subagents yourself before calling it complete.
 The badge records automated results, not proof of that manual run.
+
+For Version 2 Exercise 2, verify the report content and prompt comparison
+yourself: the automated check does not evaluate their accuracy or quality.
 
 ### Show it off
 

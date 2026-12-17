@@ -4,8 +4,10 @@ import RevisedSlide from '../../presentations/RevisedSlide.astro';
 import ExtraSlide from '../../presentations/ExtraSlide.astro';
 import BreakSlide from '../../presentations/BreakSlide.astro';
 import OrientationSlide from '../../presentations/OrientationSlide.astro';
+import GoodExampleSlide from '../../presentations/GoodExampleSlide.astro';
 import agenda from '../../data/agenda.json';
 import { breakSlides } from '../../data/break-slides.mjs';
+import { slideLevel } from '../../data/slide-context.mjs';
 
 export function getStaticPaths() {
   return [{ params: { version: 'v1' } }, { params: { version: 'v2' } }];
@@ -13,21 +15,26 @@ export function getStaticPaths() {
 
 const { version } = Astro.params;
 const originals = import.meta.glob('../../presentations/v1/*.astro', { eager: true });
-const extrasBefore = new Set([9, 21, 24, 30]);
-const extrasAfter = new Set([26, 29]);
+const exerciseSlides = new Map([[6, 1], [9, 2], [12, 3], [18, 4], [21, 5], [24, 6], [27, 7], [30, 8]]);
 const slides = [];
 const breaks = version === 'v2' ? breakSlides(agenda.items, 36) : [];
 for (let number = 1; number <= 36; number++) {
   const path = `../../presentations/v1/${String(number).padStart(2, '0')}.astro`;
   if (!originals[path]) throw new Error(`Missing original slide: ${path}`);
   if (version === 'v2' && [14, 15, 16].includes(number)) continue;
-  if (version === 'v2' && extrasBefore.has(number)) slides.push({ number, extra: true });
+  if (version === 'v2' && number === 9) slides.push({ number, extra: true });
   slides.push({ number, component: originals[path].default, revised: version === 'v2' });
   if (version === 'v2' && number === 5) {
     for (let step = 1; step <= 5; step++) slides.push({ orientation: step });
   }
+  if (version === 'v2' && number === 11) slides.push({ number, extra: true });
   if (version === 'v2' && number === 11) slides.push({ number: 14, revised: true });
-  if (version === 'v2' && extrasAfter.has(number)) slides.push({ number, extra: true });
+  if (version === 'v2' && exerciseSlides.has(number)) {
+    if (number === 30) slides.push({ number, extra: true });
+    slides.push({ number, goodExample: exerciseSlides.get(number) });
+    if (number === 27) slides.push({ number, goodExample: 7, skillExample: true });
+    if (number === 30) slides.push({ number, goodExample: 8, orchestrationExample: true });
+  }
   if (version === 'v2') {
     for (const { item, next } of breaks.filter((entry) => entry.item.afterSlide === number)) {
       slides.push({ breakItem: item, next });
@@ -55,8 +62,8 @@ for (let number = 1; number <= 36; number++) {
     </header>
     <main class="presentation-main">
       <div class="slide-viewport" aria-live="polite">
-        {slides.map(({ number, component: Component, revised, extra, breakItem, next, orientation }) => (
-          orientation ? <OrientationSlide step={orientation} /> : breakItem ? <BreakSlide item={breakItem} next={next} /> : extra ? <ExtraSlide number={number} /> : revised ? <RevisedSlide number={number} /> : <Component />
+        {slides.map(({ number, component: Component, revised, extra, breakItem, next, orientation, goodExample, skillExample, orchestrationExample }) => (
+          orientation ? <OrientationSlide step={orientation} /> : breakItem ? <BreakSlide item={breakItem} next={next} level={slideLevel(Math.min(breakItem.afterSlide + 1, 36))} /> : goodExample ? <GoodExampleSlide exercise={goodExample} skill={skillExample} orchestration={orchestrationExample} level={slideLevel(number)} /> : extra ? <ExtraSlide number={number} level={slideLevel(number)} /> : revised ? <RevisedSlide number={number} level={slideLevel(number)} /> : <Component />
         ))}
       </div>
       <aside class="notes-panel" hidden><h2>Speaker notes</h2><div id="notes-content"></div></aside>
