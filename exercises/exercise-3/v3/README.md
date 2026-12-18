@@ -7,6 +7,10 @@ requests; Fusion may choose multiple models and execution patterns. These are
 workflow choices, not fixed model classes. Record Fusion's effort level and
 any model information shown; availability depends on your account.
 
+**Version 3:** this guide supersedes the shared starter comments' historical
+"model tiers" wording. Follow the comparison choices and evidence requirements
+below instead.
+
 Use the shared `exercises/exercise-3/starter/` page object and login tests.
 Playwright drives a browser against the local app. The page object groups
 reusable interactions such as opening the page and signing in; the tests
