@@ -1,0 +1,20 @@
+These screenshots are from the Visual Studio Code documentation.
+Copyright (c) Microsoft Corporation. Documentation is licensed under
+Creative Commons Attribution 3.0 United States:
+https://creativecommons.org/licenses/by/3.0/us/
+
+model-picker.png: cropped from the model-picker screenshot at
+https://code.visualstudio.com/docs/agent-customization/language-models#_change-the-model-for-chat
+
+steering-menu.png: cropped from the Send button dropdown screenshot at
+https://code.visualstudio.com/docs/chat/chat-overview#_send-messages-while-a-request-is-running
+
+agent-picker.png: cropped screenshot from
+https://github.com/microsoft/vscode-docs/blob/main/blogs/2026/11/18/copilot-harness.md
+
+The documentation license does not grant rights to Microsoft trademarks.
+Screenshots are examples; their appearance and available options can change.
+
+harness-selector.png: unmodified screenshot from
+https://code.visualstudio.com/docs/agents/run/agent-harnesses#_select-a-harness
+Copyright (c) Microsoft Corporation. Licensed under CC BY 3.0 US as above.

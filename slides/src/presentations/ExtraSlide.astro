@@ -1,0 +1,23 @@
+---
+import Slide from '../components/Slide.astro';
+import { slideContext } from '../data/slide-context.mjs';
+const { number, level } = Astro.props;
+const titles = {
+  9: 'One set of results. Three reports.',
+  11: 'Copilot Fusion · Let Copilot choose',
+  30: 'From a review finding to a test',
+  34: 'Keep practising with AI-QA'
+};
+---
+<Slide number={`${number}a`} title={titles[number]} eyebrow={number === 11 ? 'Session 3 · Choosing a model · Copilot Fusion' : number === 34 ? 'Course wrap-up · Next steps' : slideContext(number, true)} level={level}>
+  {number === 9 && <><div class="cards two"><article><strong>Synthetic sample input</strong><p>Login: passed<br />Checkout: failed — payment declined<br />Password reset: blocked — email unavailable</p></article><article><strong>Compare the reports</strong><p>Are the statuses and reasons correct? Is each result clear, useful and free from invented details?</p></article></div><p class="callout">A more detailed prompt does not guarantee a better result. Judge each report against the same evidence.</p></>}
+  {number === 11 && <><p class="slide-intro">Fusion chooses models and a workflow for your task, so you don’t have to choose every step.</p><div class="cards two"><article><strong>Auto</strong><p>Chooses one model per request based on the task and availability.</p></article><article><strong>Fusion</strong><p>May use one model or coordinate several to draft, review and revise.</p></article></div><p class="callout">A useful option for substantial tasks. Extra review can take longer and use more credits; options depend on your account and settings. <a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion">Learn about Fusion</a>.</p></>}
+  {number === 30 && <><p class="slide-intro"><strong>Review finding:</strong> user input is joined into a database request (SQL query). A safety test fails against the intentionally unsafe starter.</p><figure class="result-example"><img src="/ui-examples/review-result.png" alt="Highlighted test result: user input is embedded in the SQL statement, so the safety test fails." /><figcaption>Instructor-authored example from a real test run, not an agent transcript.</figcaption></figure><p class="callout">The test illustrates a finding, not an agent hand-off. Check chat activity to verify actual delegation.</p></>}
+  {number === 34 && <><p class="slide-intro">Take what you have learned into a real QA workflow.</p><div class="cards two"><article><strong>Explore the framework</strong><p>Kainos AI-QA brings together project-aware QA guidance, specialist agents and reusable skills for GitHub Copilot.</p></article><article><strong>Try a relevant task</strong><p>Explore a skill or agent for your testing work. Supply appropriate project context and review the results.</p></article></div><p class="callout"><a href="https://github.com/KainosSoftwareLtd/ai-qa-framework">Open the Kainos AI-QA Framework repository ↗</a> · Kainos GitHub access required.</p></>}
+  <div slot="notes">
+    <p>Invite volunteers or chat questions and leave time for participants to compare their own outputs.</p>
+    {number === 11 && <p>Fusion and Auto are distinct. Fusion can use different execution patterns depending on the task and selected tier; not every request uses multiple models. In some Copilot sessions Fusion replaces Auto in the picker. Availability, tiers and usage depend on the account and organisation.</p>}
+    {number === 30 && <p>The screenshot is an instructor-authored review and test run against the intentionally unsafe starter, not evidence of agent delegation. A failing test can be the expected result here. Demonstrate and verify the actual hand-off separately.</p>}
+    {number === 34 && <p>Open the Kainos AI-QA Framework repository and briefly show its README, QA agent and a skill such as qa-design-scenarios or qa-bug-report. Connect them to the agent and skills concepts used in this course. Invite participants to explore an appropriate task in their own project, follow organisational data policies and review all output. Repository access requires a permitted Kainos GitHub account.</p>}
+  </div>
+</Slide>

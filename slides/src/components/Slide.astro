@@ -1,0 +1,24 @@
+---
+const { number, title, eyebrow, original = false, level, nextLevel = false, class: className } = Astro.props;
+const levels = [
+  { id: 'beginner', label: 'Beginner' },
+  { id: 'intermediate', label: 'Intermediate' },
+  { id: 'advanced', label: 'Advanced' },
+];
+const levelLabel = levels.find((item) => item.id === level)?.label;
+if (level && level !== 'all' && !levelLabel) throw new Error(`Unknown level: ${level}`);
+---
+<section class:list={['slide', className, { original }]} data-slide-number={number} data-level={level} aria-label={`Slide ${number}`}>
+  {level ? <div class="slide-meta">
+    {eyebrow && <p class="slide-eyebrow">{eyebrow}</p>}
+    <div class="level-indicator" role="group" aria-label={level === 'all' ? 'Course content: all levels' : `${nextLevel ? 'Next' : 'Current'} level: ${levelLabel}`}>
+      {levels.map((item) => <span class:list={['level-badge', `level-${item.id}`, { active: level === item.id }]}>
+        <span class="level-dot" aria-hidden="true"></span>{item.label}{level === item.id && <small>{nextLevel ? 'Next' : 'Current'}</small>}
+      </span>)}
+      {level === 'all' && <span class="level-all">All levels</span>}
+    </div>
+  </div> : eyebrow && <p class="slide-eyebrow">{eyebrow}</p>}
+  {title && <h1>{title}</h1>}
+  <slot />
+  <div class="speaker-notes" hidden><slot name="notes" /></div>
+</section>

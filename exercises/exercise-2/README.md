@@ -1,5 +1,9 @@
 # Exercise 2 — Effective Prompting
 
+> **Version 1:** this is the original CSV activity. Set `.github/course-version`
+> to `v1` for the local check and progress badge. Following Version 2? Use the
+> [test-report activity](./v2/README.md) instead and select `v2`.
+
 > **Session:** Effective Prompting · **Difficulty:** 🟢 Beginner · **Time:** ~25 min
 
 ## Goal
@@ -28,6 +32,13 @@ Then complete `RESULTS.md` with your observations.
 4. For **Attempt 3**, provide the full JSDoc + types, then implement.
 5. Fill in every section of `RESULTS.md` — especially which attempt was best
    and *why*.
+
+Ask Copilot to change only the attempt you are working on; review its diff and
+undo unrelated edits to the other attempts. Compare each function using the
+same example. For input `name,status` followed by `login,passed` and
+`checkout,failed`, filtering `status` for `failed` should retain the header
+names as keys and return `[{ name: "checkout", status: "failed" }]`. Also try
+whitespace and blank lines.
 
 ## Copilot features practised
 - Prompt engineering via **comments and JSDoc**

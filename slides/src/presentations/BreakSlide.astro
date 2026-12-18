@@ -1,0 +1,15 @@
+---
+import Slide from '../components/Slide.astro';
+const { item, next, level } = Astro.props;
+---
+<Slide number={`break-${item.afterSlide}`} eyebrow="Course agenda · Time to recharge" title={item.slideLabel || item.title} level={level} nextLevel>
+  <div class="break-layout">
+    <div>
+      <p class="break-time">Around <strong>{item.minutes}</strong> minutes</p>
+      <p class="break-copy">Step away, stretch and recharge.<br />Your facilitator will confirm when to return.</p>
+      <p class="break-next"><span>Coming up next</span>{next}</p>
+    </div>
+    <div class="break-orbit" aria-hidden="true"><span>PAUSE<br /><b>RECHARGE</b><br />REJOIN</span></div>
+  </div>
+  <div slot="notes"><p>Confirm the actual return time with the group. The duration shown is from the example agenda and can be adjusted.</p></div>
+</Slide>

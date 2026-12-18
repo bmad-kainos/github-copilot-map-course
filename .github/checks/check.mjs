@@ -67,10 +67,13 @@ async function checkFailureSummary(starter, counts) {
   }
 }
 
-async function checkResults(number) {
-  const results = await read(exercise(number, "RESULTS.md"));
+async function checkResults(number, parts = [], requiredFields = []) {
+  const results = await read(exercise(number, ...parts, "RESULTS.md"));
   const answers = results.split("\n").filter((line) => !line.trimStart().startsWith(">")).join("\n");
   assert.doesNotMatch(answers, /_\(placeholder[^)]*\)_/i, "Complete all RESULTS.md placeholders.");
+  for (const field of requiredFields) {
+    assert.ok(answers.split("\n").some((line) => line.trim().startsWith(`**${field}**`)), `Keep this RESULTS.md field: ${field}`);
+  }
   const lines = answers.split("\n");
   let questions = 0;
   for (let index = 0; index < lines.length; index++) {
@@ -104,7 +107,7 @@ async function check1() {
   npm("run", "typecheck", "--workspace=exercises/exercise-1/starter");
 }
 
-async function check2() {
+async function check2V1() {
   const module = await import(pathToFileURL(exercise(2, "starter", "csv-parser.ts")).href);
   const csv = "testName,status\nlogin test,passed\ncheckout test,failed\n";
   for (const name of ["filterCsvAttempt1", "filterCsvAttempt2", "filterCsvAttempt3"]) {
@@ -116,6 +119,29 @@ async function check2() {
   await checkResults(2);
 }
 
+async function check2V2() {
+  for (const name of ["report-1.md", "report-2.md", "report-3.md"]) {
+    const report = await read(exercise(2, "v2", name));
+    const body = report.replace(/<!--[\s\S]*?-->/g, "").split("\n")
+      .filter((line) => !/^\s*#{1,6}\s/.test(line)).join("\n");
+    assert.match(body, /[\p{L}\p{N}]/u, `${name} needs report content, not just a heading.`);
+    assert.doesNotMatch(report, /_\(placeholder[^)]*\)_/i, `Complete ${name}.`);
+  }
+  await checkResults(2, ["v2"], [
+    "Attempt 1 prompt:",
+    "Attempt 2 prompt and what changed:",
+    "Attempt 3 prompt and what changed:",
+    "Which report was most useful, and why?",
+    "What will you do differently next time?",
+  ]);
+}
+
+async function check2(version) {
+  console.log(`Checking Exercise 2 for ${version}.`);
+  if (version === "v1") await check2V1();
+  else await check2V2();
+}
+
 async function withBrowser(test) {
   const browser = await chromium.launch();
   try {
@@ -125,8 +151,23 @@ async function withBrowser(test) {
   }
 }
 
-async function check3() {
-  await checkResults(3);
+async function check3(version) {
+  if (version === "v3") {
+    await checkResults(3, ["v3"], [
+      "Benchmark prompt:", "Execution conditions:", "Run 1 evidence:", "Run 2 evidence:",
+      "Run 3 evidence:", "Verdict and limitations:",
+    ]);
+    const reflection = await read(exercise(3, "v3", "RESULTS.md"));
+    for (const number of [1, 2, 3]) {
+      const evidence = reflection.match(new RegExp(`^\\*\\*Run ${number} evidence:\\*\\*\\s*\\n\\s*([^\\n]+)`, "m"))?.[1];
+      const match = evidence?.match(/^(performed|observed) \| Option: ([^|]+) \| Source: ([^|]+) \| Evidence: (.+)$/);
+      assert.ok(match && match.slice(2).every((part) => part.trim()), `Run ${number} needs performed/observed, Option, Source and Evidence as documented.`);
+      assert.ok(match[1] === "performed" ? match[3].trim() === "self" : match[3].trim().toLowerCase() !== "self",
+        `Run ${number}: performed uses Source: self; observed needs an attributed paired/facilitator source.`);
+    }
+  } else {
+    await checkResults(3);
+  }
   const temporary = await mkdtemp(path.join(os.tmpdir(), "course-login-"));
   try {
     const report = path.join(temporary, "results.json");
@@ -245,7 +286,7 @@ async function check7() {
   assert.ok(operation?.responses?.["204"] && operation?.responses?.["404"], "Document DELETE /tests/{id} and its 204 and 404 responses.");
 }
 
-async function check8() {
+async function check8(version) {
   for (const name of ["code-reviewer", "test-writer", "orchestrator"]) {
     const file = path.join(root, ".github/agents", `${name}.agent.md`);
     const source = await read(file);
@@ -254,6 +295,11 @@ async function check8() {
     const header = parse(match[1]);
     assert.ok(typeof header?.name === "string" && header.name.trim(), `${name} needs a name.`);
     assert.ok(typeof header?.description === "string" && header.description.trim(), `${name} needs a description.`);
+    if (version === "v3" && name === "code-reviewer") {
+      assert.ok(Array.isArray(header.tools) && header.tools.includes("read") &&
+        header.tools.every((tool) => tool === "read" || tool === "search"),
+      "Version 3 code-reviewer needs read-only tools: [read, search].");
+    }
     assert.doesNotMatch(source, /\bTODO\b/i, `Complete the ${name} agent.`);
     assert.match(match[2], /role/i, `${name} needs a role.`);
     assert.match(match[2], /instruction/i, `${name} needs instructions.`);
@@ -268,7 +314,10 @@ if (!Object.hasOwn(checks, number) || process.argv.length !== 3) {
   process.exitCode = 1;
 } else {
   try {
-    await checks[number]();
+    const version = (await read(path.join(root, ".github", "course-version"))).trim();
+    assert.ok(["v1", "v2", "v3"].includes(version), "Set .github/course-version to v1, v2 or v3.");
+    console.log(`Selected course edition: ${version}.`);
+    await checks[number](version);
     console.log(`Exercise ${number} check passed.`);
   } catch (error) {
     console.error(`Exercise ${number} check failed:`, error);

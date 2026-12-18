@@ -1,0 +1,171 @@
+---
+import Slide from '../components/Slide.astro';
+
+const { exercise, skill = false, orchestration = false, level, qualifySource = false } = Astro.props;
+const examples = {
+  1: {
+    section: 'Introduction to Copilot',
+    title: 'A suggestion worth keeping',
+    file: 'utils.ts · averageTestDurationMs',
+    content: `if (durationsMs.length === 0) return 0;
+const total = durationsMs.reduce((sum, n) => sum + n, 0);
+return total / durationsMs.length;`,
+    checks: ['Uses the number of runs, not one fewer.', 'Handles an empty list; check single and multiple runs.'],
+    note: 'One illustrative implementation. Compare its behaviour with your own; type-checking alone cannot prove the average is correct.'
+  },
+  2: {
+    section: 'Effective prompting',
+    title: 'A report grounded in the results',
+    file: 'report-3.md · illustrative output',
+    content: `# Test run summary
+| Test | Status | Reason |
+| --- | --- | --- |
+| Login | Passed | — |
+| Checkout | Failed | Payment declined |
+| Password reset | Blocked | Email unavailable |
+
+Total: 3 · Passed: 1 · Failed: 1 · Blocked: 1`,
+    checks: ['Each status and reason matches the supplied data.', 'Blocked is not counted as failed; nothing is invented.'],
+    note: 'Illustrative Version 2 report. Compare your own output with the sample results; the check cannot judge its accuracy.'
+  },
+  3: {
+    section: 'Choosing a model',
+    title: 'Compare the work, not the hype',
+    file: 'RESULTS.md · illustrative observations',
+    content: `| Run | Time | Review |
+| --- | --- | --- |
+| Auto | 30s | Both tests passed |
+| Fast | 15s | Fixed missing error assertion |
+| Reasoning | 55s | Both tests passed |
+
+Verdict: Auto was sufficient for this small task.`,
+    checks: ['The same task and starting point are used for each run.', 'Record actual timings and corrections; do not invent results.'],
+    note: 'Fictional example measurements, not real model results. Record your own model, times, corrections and verdict.'
+  },
+  4: {
+    section: 'Your daily workflow',
+    title: 'A test that proves the behaviour',
+    file: 'tests/api.test.ts · illustrative excerpt',
+    content: `const api = new TestRunApi();
+const item = api.registerTestCase("Login");
+
+assert.equal(item.passed, false);
+api.markTestCasePassed(item.id);
+assert.equal(api.getTestCase(item.id).passed, true);`,
+    checks: ['See it fail before adding the method, then pass.', 'Add a separate unknown-ID test and review the summary script.'],
+    note: 'Illustrative excerpt, not a complete test file. The exercise also requires documentation and a working test-summary script.'
+  },
+  5: {
+    section: 'Beyond functional testing',
+    title: 'A useful accessibility report',
+    file: 'DEFECT-REPORT.md · illustrative excerpt',
+    content: `# Product images lack alternative text
+Severity: Critical (axe image-alt)
+Expected: meaningful images have text alternatives.
+Actual: two product images have no alt attribute.
+Evidence: saved initial scan and affected image markup.
+Fix / re-test: record what you changed and re-ran.`,
+    checks: ['Preserve original evidence, even after fixing the page.', 'Describe the actual fix and results; do not claim a re-test that did not happen.'],
+    source: 'https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/skills/qa-bug-report/SKILL.md',
+    sourceLabel: 'See AI-QA’s bug report skill',
+    note: 'The finding is based on the observed starter scan. The fix and re-test must come from the participant’s own work.'
+  },
+  6: {
+    section: 'Customisation and context',
+    title: 'Instructions a team can use',
+    file: '.github/copilot-instructions.md · illustrative excerpt',
+    content: `# Project standards
+- Use precise TypeScript types; avoid any.
+- Cover new behaviour and edge cases with tests.
+- Handle errors explicitly; never hide failures.
+- Format monetary amounts as GBP.`,
+    checks: ['Specific rules give Copilot useful project context.', 'Compare suggestions before and after; check the code yourself.'],
+    source: 'https://github.com/bmad-kainos/github-copilot-map-course/blob/feat/astro-course-slides/.github/copilot-instructions.example.md',
+    sourceLabel: 'See the course’s example instructions file',
+    note: 'An illustrative set of standards, not an instruction file applied to this repository. Participants create their own.'
+  },
+  7: {
+    section: 'Agent mode and skills',
+    title: 'A coherent multi-file change',
+    file: 'Exercise 7 · illustrative review',
+    content: `src/app.ts          DELETE /tests/:id
+  existing ID → 204, then GET returns 404
+  unknown ID  → 404 with a JSON error
+tests/api.test.ts   separate tests for both cases
+openapi.yaml        documents 204 and 404`,
+    checks: ['204 means deleted with no response body; 404 means not found.', 'Implementation, tests and docs agree; run the tests and inspect the diff.'],
+    note: 'This is an illustrative review checklist, not a claim that an agent ran or that the tests passed.'
+  },
+  8: {
+    section: 'Custom agents',
+    title: 'A specialist agent with a clear job',
+    file: '.github/agents/code-reviewer.agent.md · illustrative excerpt',
+    content: `---
+name: code-reviewer
+description: Review code for security risks.
+---
+# Code reviewer
+Review the supplied file; rank findings by severity.
+For each finding, explain the evidence and risk.
+Return the findings for the test writer to use.`,
+    checks: ['A clear role, input and useful output guide the specialist.', 'The orchestrator must actually invoke agents and pass the findings.'],
+    source: 'https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/agents/qa.agent.md',
+    sourceLabel: 'See AI-QA’s real QA agent',
+    note: 'Course example is illustrative, not an agent transcript. The linked AI-QA agent has a different role and workflow.'
+  }
+};
+const skillExample = {
+  section: 'Agent mode and skills',
+  title: 'Inside a real project skill',
+  file: 'ai-qa/.github/skills/qa-design-scenarios/SKILL.md',
+  content: `---
+name: qa-design-scenarios
+description: Design traceable manual scenarios
+---
+# Design Manual Scenarios
+## When to use
+## Inputs
+## Procedure
+## Output`,
+  checks: ['A discoverable name and description identify the skill.', 'The real file specifies inputs, steps and expected outputs.'],
+  source: 'https://github.com/KainosSoftwareLtd/ai-qa-framework/blob/main/.github/skills/qa-design-scenarios/SKILL.md',
+  sourceLabel: 'Open the full AI-QA skill',
+  note: 'Structure condensed from the real AI-QA skill. Exercise 7 uses agent mode; it does not require creating a skill.'
+};
+const orchestrationExample = {
+  section: 'Custom agents',
+  title: 'Joining the specialists together',
+  file: '.github/agents/orchestrator.agent.md · illustrative excerpt',
+  content: `---
+name: orchestrator
+description: Coordinate a review and test writing.
+---
+# Instructions
+1. Delegate the target file to code-reviewer.
+2. Pass its findings to test-writer.
+3. Summarise both outputs and any uncertainties.`,
+  checks: ['The test writer needs the findings and target file.', 'Check chat activity: a claimed hand-off is not proof.'],
+  note: 'Illustrative instructions only. Agent discovery and delegation depend on your VS Code version and configuration.'
+};
+const example = skill ? skillExample : orchestration ? orchestrationExample : examples[exercise];
+---
+<Slide number={`good-${exercise}${skill ? '-skill' : orchestration ? '-orchestration' : ''}`} title={example.title} eyebrow={`Session ${exercise} · ${example.section} · Exercise ${exercise} · What good looks like`} level={level}>
+  <div class="good-example">
+    <figure>
+      <figcaption>{example.file}</figcaption>
+      <pre><code>{example.content}</code></pre>
+    </figure>
+    <div class="good-example-review">
+      <strong>What to look for</strong>
+      <ul>{example.checks.map((check) => <li>{check}</li>)}</ul>
+      {exercise === 5 && <figure class="good-example-evidence"><img src="/ui-examples/accessibility-report.png" alt="Two product image elements without alt attributes." /><figcaption>Original scan evidence, captured in an instructor-authored report.</figcaption></figure>}
+      {example.source && <a href={example.source}>{example.sourceLabel} ↗</a>}
+      {qualifySource && example.source && <p class="example-provenance">Kainos GitHub access required. No access? Use this slide's example and ask the host for the approved access route.</p>}
+    </div>
+  </div>
+  <p class="example-provenance">{example.note}</p>
+  <div slot="notes">
+    <p>Show this after the exercise. Invite participants to compare their own work, then explain the checks rather than presenting the example as the only correct answer.</p>
+    <p>{example.note}</p>
+  </div>
+</Slide>
